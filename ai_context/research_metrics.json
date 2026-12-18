@@ -1,0 +1,258 @@
+{
+ "schema": "toxiscan-research-metrics-1",
+ "evidence_status": "verified aggregates copied from saved coordinated-evaluation outputs; no individual predictions; not recomputed",
+ "run_id": "COORD-20261213-03",
+ "cohort": {
+  "description": "shared held-out test partition of the ToxiScan corpus (Banglish-Bangla pairs; Bangla is a transliteration)",
+  "corpus_rows": 10234,
+  "retained_pairs": 10158,
+  "split": {
+   "train": 7092,
+   "validation": 1532,
+   "test": 1534
+  },
+  "source": "docs/RESEARCH_REPORT.md (dataset section)"
+ },
+ "category_order": [
+  "Vulgar-based",
+  "Religious-Hostility",
+  "Troll-based",
+  "Insult-based",
+  "Loathe-based",
+  "Threat-based",
+  "Race-based",
+  "Sexual-based",
+  "Political-Chaos"
+ ],
+ "metric_notes": "macro-F1 is not accuracy; benchmark metrics are not per-comment probabilities",
+ "selected_models": {
+  "A": {
+   "candidate": "B4cal",
+   "script": "banglish",
+   "clean_test": {
+    "binary_macro_f1": 0.9518,
+    "ml_macro_f1": 0.6532,
+    "binary_fpr": 0.0512,
+    "binary_fnr": 0.0453,
+    "binary_ece": 0.0124,
+    "n_pairs": 1534,
+    "per_category_f1": {
+     "Vulgar-based": 0.7413,
+     "Religious-Hostility": 0.7873,
+     "Troll-based": 0.4665,
+     "Insult-based": 0.5836,
+     "Loathe-based": 0.4764,
+     "Threat-based": 0.6892,
+     "Race-based": 0.6979,
+     "Sexual-based": 0.7244,
+     "Political-Chaos": 0.7124
+    }
+   },
+   "note": "Model A test metrics reused from its single earlier test run (2026-12-04); not rescored in the coordinated run"
+  },
+  "B": {
+   "candidate": "R9c",
+   "script": "bangla",
+   "clean_test": {
+    "binary_macro_f1": 0.9641,
+    "ml_macro_f1": 0.6991,
+    "binary_fpr": 0.0302,
+    "binary_fnr": 0.0415,
+    "binary_ece": 0.0193,
+    "n_pairs": 1534,
+    "per_category_f1": {
+     "Vulgar-based": 0.7754,
+     "Religious-Hostility": 0.872,
+     "Troll-based": 0.5987,
+     "Insult-based": 0.6941,
+     "Loathe-based": 0.4921,
+     "Threat-based": 0.6991,
+     "Race-based": 0.6989,
+     "Sexual-based": 0.7273,
+     "Political-Chaos": 0.734
+    }
+   }
+  },
+  "C": {
+   "candidate": "C3aug",
+   "script": "banglish+bangla",
+   "clean_test": {
+    "banglish": {
+     "binary_macro_f1": 0.9563,
+     "ml_macro_f1": 0.6628,
+     "binary_fpr": 0.0486,
+     "binary_fnr": 0.0389,
+     "binary_ece": 0.0152,
+     "n_pairs": 1534,
+     "per_category_f1": {
+      "Vulgar-based": 0.748,
+      "Religious-Hostility": 0.7873,
+      "Troll-based": 0.5141,
+      "Insult-based": 0.6197,
+      "Loathe-based": 0.4916,
+      "Threat-based": 0.6795,
+      "Race-based": 0.7143,
+      "Sexual-based": 0.7277,
+      "Political-Chaos": 0.6833
+     }
+    },
+    "bangla": {
+     "binary_macro_f1": 0.957,
+     "ml_macro_f1": 0.6635,
+     "binary_fpr": 0.0551,
+     "binary_fnr": 0.0311,
+     "binary_ece": 0.0159,
+     "n_pairs": 1534,
+     "per_category_f1": {
+      "Vulgar-based": 0.7475,
+      "Religious-Hostility": 0.8111,
+      "Troll-based": 0.5036,
+      "Insult-based": 0.6184,
+      "Loathe-based": 0.4815,
+      "Threat-based": 0.7003,
+      "Race-based": 0.7128,
+      "Sexual-based": 0.6973,
+      "Political-Chaos": 0.6993
+     }
+    },
+    "balanced": {
+     "binary_macro_f1": 0.9566,
+     "ml_macro_f1": 0.6632
+    }
+   }
+  }
+ },
+ "a_plus_b_reference": {
+  "note": "analytical combination of the two specialists, not a deployed system",
+  "balanced": {
+   "binary_macro_f1": 0.958,
+   "ml_macro_f1": 0.6762
+  }
+ },
+ "sources": {
+  "clean": "research/results/coordinated_final/clean_metrics.csv",
+  "comparisons": "research/results/coordinated_final/comparisons_primary.csv",
+  "consistency": "research/results/coordinated_final/consistency_metrics.csv",
+  "external": "research/results/coordinated_final/external_results.csv"
+ },
+ "primary_comparisons": [
+  {
+   "id": "P1",
+   "description": "Model C (C3aug) minus Model A (B4cal): clean Banglish ML macro-F1",
+   "estimate": 0.0096,
+   "block_ci_95": [
+    -0.0063,
+    0.0255
+   ],
+   "p_holm": 0.468
+  },
+  {
+   "id": "P2",
+   "description": "Model C (C3aug) minus Model B (R9c): clean Bangla ML macro-F1",
+   "estimate": -0.0356,
+   "block_ci_95": [
+    -0.0597,
+    -0.0154
+   ],
+   "p_holm": 0.006
+  },
+  {
+   "id": "P3",
+   "description": "Model C minus A+B specialist reference: balanced clean ML macro-F1",
+   "estimate": -0.013,
+   "block_ci_95": [
+    -0.0311,
+    0.0035
+   ],
+   "p_holm": 0.148
+  },
+  {
+   "id": "P4",
+   "description": "SYN-S2 Banglish ML-F1 degradation: Model C minus Model A (positive = Model C degrades more)",
+   "estimate": -0.0085,
+   "block_ci_95": [
+    -0.0211,
+    0.0027
+   ],
+   "p_holm": 0.468
+  },
+  {
+   "id": "P5",
+   "description": "SYN-S2 Bangla ML-F1 degradation: Model C minus Model B (positive = Model C degrades more)",
+   "estimate": -0.0229,
+   "block_ci_95": [
+    -0.0506,
+    -0.005
+   ],
+   "p_holm": 0.045
+  },
+  {
+   "id": "P6",
+   "description": "Balanced S2 robustness R_bal (mean perturbed ML F1 over {Banglish, Bangla} x {SYN-S2, TYP-S2}): Model C minus A+B",
+   "estimate": 0.0019,
+   "block_ci_95": [
+    -0.017,
+    0.0208
+   ],
+   "p_holm": 0.776
+  }
+ ],
+ "cross_script_consistency_clean": {
+  "C3aug": {
+   "binary_agreement": 0.9759,
+   "exact_category_agreement": 0.8051
+  },
+  "SPEC(A+B)": {
+   "binary_agreement": 0.9459,
+   "exact_category_agreement": 0.573
+  }
+ },
+ "external_binary_exploratory": [
+  {
+   "dataset": "tb_olid",
+   "model": "C3aug",
+   "n": 4995,
+   "binary_macro_f1": 0.6061,
+   "fpr": 0.6012
+  },
+  {
+   "dataset": "tb_olid",
+   "model": "B4cal",
+   "n": 4995,
+   "binary_macro_f1": 0.6086,
+   "fpr": null
+  },
+  {
+   "dataset": "mendeley_58sff5bdxd",
+   "model": "C3aug",
+   "n": 4453,
+   "binary_macro_f1": 0.6326,
+   "fpr": 0.5377
+  },
+  {
+   "dataset": "mendeley_58sff5bdxd",
+   "model": "B4cal",
+   "n": 4453,
+   "binary_macro_f1": 0.6256,
+   "fpr": null
+  },
+  {
+   "dataset": "boc",
+   "model": "R9c",
+   "n": 43611,
+   "binary_macro_f1": 0.8311,
+   "fpr": 0.2585
+  },
+  {
+   "dataset": "boc",
+   "model": "C3aug",
+   "n": 43611,
+   "binary_macro_f1": 0.7861,
+   "fpr": 0.3161
+  }
+ ],
+ "not_available": {
+  "fresh_data_evaluation": "not executed (owner decision)",
+  "human_linguistic_spelling_review": "deferred"
+ }
+}
