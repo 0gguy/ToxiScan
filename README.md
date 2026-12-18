@@ -1,0 +1,157 @@
+# ToxiScan — Banglish Toxicity and Hate Speech Detector
+
+**Testing how spelling variation affects comment moderation.** An academic research prototype for CSE 466 (Python Based Project
+Development), East Delta University, Bangladesh. It detects toxic comments written in **Banglish** (Bangla in Latin letters) and
+**Bangla** (Bengali script), and predicts nine toxicity categories.
+
+Repository: https://github.com/ashrafulomi36-prog/Toxiscan
+
+> **Status:** ML research complete and frozen; portable inference package verified. **The Django web application is not yet built.**
+> Outputs are advisory: a human moderator must make every moderation decision.
+
+## 1. Research objective
+To compare a Banglish specialist, a Bangla specialist and one unified model on the same held-out comment pairs, and to measure how
+synthetic spelling variation (spelling variants and typing noise) changes their decisions.
+
+## 2. Architecture
+```
+comment text ──► Django application (to be built) ──► toxiscan_handover.ToxiScanService(model_id = "A" | "B" | "C")
+                                                         │  frozen runtimes (input checks, features, calibration, thresholds)
+                                                         ▼
+                      JSON result: status · binary decision + probability · 9 categories · warnings · human-review recommendation
+```
+The caller always chooses the model explicitly. There is no automatic script router.
+
+## 3. The three selected models
+| ID | Candidate | Input script | Method | Size |
+|---|---|---|---|---|
+| A | B4cal | Banglish | word + character TF-IDF, calibrated linear SVM | ≈ 4 MiB |
+| B | R9c | Bangla | fine-tuned BanglaBERT, temperature-calibrated | ≈ 421 MiB (weights in Git LFS); **CC BY-NC-SA 4.0** |
+| C | C3aug | Banglish and Bangla | TF-IDF logistic regression with spelling augmentation | ≈ 20 MiB |
+
+Each model predicts a **binary** toxic/non-toxic decision and nine non-mutually-exclusive toxicity categories, with separate category
+predictions: Vulgar, Religious-Hostility, Troll, Insult, Loathe, Threat, Race, Sexual and Political-Chaos. The binary output is learned
+separately, so it can disagree with the categories.
+
+## 4. Verified evaluation results
+Clean held-out test set (1,534 comment pairs, coordinated run `COORD-20261213-03`; macro-F1, which is **not accuracy**):
+
+| Model, script | Binary macro-F1 | Multi-label macro-F1 |
+|---|---:|---:|
+| A — Banglish | 0.9518 | 0.6532 |
+| B — Bangla | 0.9641 | 0.6991 |
+| C — Banglish | 0.9563 | 0.6628 |
+| C — Bangla | 0.9570 | 0.6635 |
+
+* On Bangla, Model B is significantly better than C (ML-F1 difference −0.036, Holm p = 0.006).
+* On Banglish, C is not significantly different from A (+0.010, p = 0.468).
+* Model C gives the same binary decision on both scripts of a pair in 97.6% of cases.
+* External datasets show much lower scores and heavy over-flagging.
+
+Details: [`ai_context/05_RESEARCH_RESULTS.md`](ai_context/05_RESEARCH_RESULTS.md), [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md).
+
+## 5. Repository structure
+```
+README.md, ONBOARDING.md            start here
+CLAUDE.md, AGENTS.md, GEMINI.md,    AI coding-assistant instructions (all point to ai_context/)
+.github/copilot-instructions.md
+ai_context/                         AI developer context system (01–11 + research_metrics.json)
+toxiscan_inference/                 frozen models + ToxiScanService adapter (do not modify)
+docs/                               consolidated research documentation and model cards
+research/                           selected research code, sanitised notebooks, aggregate results, reports
+DEVELOPMENT_ROADMAP.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md
+```
+The Django project (`manage.py`, apps, templates, static files) will be added alongside these folders without changing `toxiscan_inference/`.
+
+## 6. Getting started
+### Requirements
+* **Python 3.13** (verified only with 3.13.1 on Windows 10, CPU).
+* **Git LFS**, needed for Model B's weights file (440,161,832 bytes). Install it from https://git-lfs.com, then run `git lfs install`.
+
+### Clone
+```bash
+git clone https://github.com/ashrafulomi36-prog/Toxiscan.git
+cd Toxiscan
+```
+To skip Model B's download, see [`ONBOARDING.md`](ONBOARDING.md) (`GIT_LFS_SKIP_SMUDGE=1`, later `git lfs pull`).
+
+### Install
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # Windows; macOS/Linux: source .venv/bin/activate
+pip install -r toxiscan_inference/requirements-inference.txt
+```
+
+### Smoke test (invented strings only; not an evaluation)
+```bash
+python -I toxiscan_inference/tests/verify_package.py      # checksums;      add --models A C without Model B
+python -I toxiscan_inference/tests/smoke_test.py          # loads models;   add --models A C without Model B
+```
+
+### Minimal inference example
+```python
+import sys; sys.path.insert(0, "toxiscan_inference/src")     # use an absolute path in an application
+from toxiscan_handover import ToxiScanService
+svc = ToxiScanService(models=("A", "C"))                       # load once per process
+r = svc.predict("an invented example comment", model_id="C")
+if not r["scored"]:
+    print("Not analysed:", r["status"])                       # never treat as non-toxic
+else:
+    print(r["binary"], r["warnings"]["model"], r["human_review"])
+```
+Full interface: [`toxiscan_inference/API_CONTRACT.md`](toxiscan_inference/API_CONTRACT.md) and
+[`INTEGRATION_GUIDE.md`](toxiscan_inference/INTEGRATION_GUIDE.md).
+
+## 7. Django developer handover
+Start with [`ONBOARDING.md`](ONBOARDING.md). Then read [`ai_context/06_APPLICATION_REQUIREMENTS.md`](ai_context/06_APPLICATION_REQUIREMENTS.md)
+(proposed MVP and UI/UX principles) and [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md).
+
+## 8. AI coding assistants
+Assistants should begin at [`ai_context/10_CONTEXT_INDEX.md`](ai_context/10_CONTEXT_INDEX.md). The tool-independent entry point is
+[`ai_context/11_STARTER_PROMPT.md`](ai_context/11_STARTER_PROMPT.md). All development follows the **GO rule**: read-only discovery,
+proposal, explicit approval, bounded change, tests and report.
+
+## 9. Research documentation
+[`docs/INDEX.md`](docs/INDEX.md) lists the research report, technical methodology, model comparison, results, model cards, limitations,
+reproducibility, licensing and the Bangla viva guide. For research code and saved results, see [`research/README.md`](research/README.md).
+
+## 10. Limitations
+* This is a research prototype, **not production-ready**.
+* The Bangla training text is a transliteration of the Banglish comments.
+* Spelling perturbations are synthetic and were not validated by a linguist.
+* The fresh-data evaluation was **not executed**, so real-world generalisation is unvalidated.
+* High false-positive rates on external data.
+* Weak Troll and Loathe categories.
+* Model A scores non-Banglish text with only a warning.
+* Inputs over 2,000 characters are refused and must not be truncated.
+
+See [`ai_context/07_LIMITATIONS_AND_SAFETY.md`](ai_context/07_LIMITATIONS_AND_SAFETY.md).
+
+## 11. Licensing
+* **No licence has been chosen for this repository yet.** Until one is added, default copyright applies.
+* **Model B's weights are CC BY-NC-SA 4.0**, derived from `csebuetnlp/banglabert`: non-commercial use only, attribution required,
+  ShareAlike for derivatives.
+  * Licence: [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+    ([legal code](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode)).
+  * Upstream model: [`csebuetnlp/banglabert`](https://huggingface.co/csebuetnlp/banglabert).
+  * Attribution, the changes made, and the no-endorsement statement: [`toxiscan_inference/LICENSE_NOTICES.md`](toxiscan_inference/LICENSE_NOTICES.md).
+* Models A and C use no third-party pretrained weights. That removes the non-commercial pretrained-weight restriction, but it does not
+  establish redistribution or commercial rights.
+* The training corpus is CC BY 4.0.
+
+See [`docs/LICENSING_AND_DATA_USAGE.md`](docs/LICENSING_AND_DATA_USAGE.md) and
+[`toxiscan_inference/LICENSE_NOTICES.md`](toxiscan_inference/LICENSE_NOTICES.md).
+
+## 12. Data availability
+No dataset, annotation workbook or per-comment prediction is included. The ToxiScan corpus is available from Mendeley Data
+(DOI 10.17632/23dp3t88vk.1, CC BY 4.0). The fresh-data annotations are not published.
+
+## 13. Current status
+| Component | Status |
+|---|---|
+| ML research, model selection, coordinated evaluation | complete |
+| Documentation and portable inference package | complete |
+| Fresh-data evaluation | not executed (owner decision) |
+| Django application | **not started** |
+
+See [`PROGRESS.md`](PROGRESS.md).
