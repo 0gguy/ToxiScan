@@ -155,3 +155,11 @@ No dataset, annotation workbook or per-comment prediction is included. The ToxiS
 | Django application | **not started** |
 
 See [`PROGRESS.md`](PROGRESS.md).
+
+## 14. Acknowledgements
+
+### AI Assistance
+
+Claude Code was used as an AI-assisted development tool for implementation, debugging, documentation and Git workflow. The project owner reviewed and approved the work, and AI assistance does not replace human review.
+
+AI assistance in the research itself is disclosed separately and is unchanged: the fresh-data annotations were AI-drafted, reported as reviewed by a teammate, then AI-assisted-corrected and accepted by the project owner, so they are not independent human ground truth, and the fresh-data evaluation was not executed (see [`docs/LIMITATIONS_AND_FUTURE_WORK.md`](docs/LIMITATIONS_AND_FUTURE_WORK.md) and [`research/reports/FINALISATION_PROMPT_3B_OWNER_DECISION_CLOSURE.md`](research/reports/FINALISATION_PROMPT_3B_OWNER_DECISION_CLOSURE.md)). The AI-assistant instruction files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `.github/copilot-instructions.md`) and the `ai_context/` folder are part of the development workflow for the project teammate. Third-party attribution (for example BanglaBERT for Model B) is in [`toxiscan_inference/LICENSE_NOTICES.md`](toxiscan_inference/LICENSE_NOTICES.md).
