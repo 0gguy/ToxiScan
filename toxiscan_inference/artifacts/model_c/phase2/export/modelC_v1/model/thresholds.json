@@ -1,0 +1,40 @@
+{
+ "binary_threshold": 0.5,
+ "multilabel_policy": "global",
+ "multilabel_thresholds": {
+  "Vulgar-based": 0.3,
+  "Religious-Hostility": 0.3,
+  "Troll-based": 0.3,
+  "Insult-based": 0.3,
+  "Loathe-based": 0.3,
+  "Threat-based": 0.3,
+  "Race-based": 0.3,
+  "Sexual-based": 0.3,
+  "Political-Chaos": 0.3
+ },
+ "policy_crossfit_macro_f1": {
+  "default": 0.6346336584521215,
+  "global": 0.6754367824578301,
+  "per_label": 0.6766971106868421
+ },
+ "grid": [
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.45,
+  0.5,
+  0.55,
+  0.6,
+  0.65,
+  0.7,
+  0.75,
+  0.8,
+  0.85,
+  0.9
+ ],
+ "shrinkage_k": 50
+}

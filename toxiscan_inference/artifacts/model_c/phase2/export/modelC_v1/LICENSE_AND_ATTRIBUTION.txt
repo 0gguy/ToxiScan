@@ -1,0 +1,7 @@
+Model C classical bundle (scikit-learn TF-IDF + logistic regression / linear SVM), project code.
+scikit-learn: BSD-3-Clause. No pretrained weights are included.
+Training data: ToxiScan dataset (Mendeley DOI 10.17632/23dp3t88vk.1, CC BY 4.0), both text_banglish and text_bangla columns
+(the Bangla column is a transliteration of the romanised Banglish comments). Augmentation variants are synthetic.
+Normaliser dictionaries: built from training text only (Model A dict_full_train, Model B SpellDict rebuilt on training pairs).
+
+Outputs are advisory only; a human moderator decides. Research prototype (CSE 466 academic project).

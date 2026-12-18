@@ -1,0 +1,139 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "ToxiScan Model A prediction",
+ "type": "object",
+ "required": [
+  "input_status",
+  "warnings",
+  "original_text",
+  "normalised_text",
+  "applied_changes",
+  "raw",
+  "normalised_path",
+  "delta_due_to_normalisation",
+  "disagreement_flag",
+  "decision_change_flag",
+  "human_review",
+  "versions",
+  "thresholds",
+  "policy"
+ ],
+ "properties": {
+  "input_status": {
+   "enum": [
+    "ok",
+    "empty",
+    "invalid_type",
+    "too_long"
+   ]
+  },
+  "warnings": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "original_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "normalised_text": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "applied_changes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "start",
+     "end",
+     "from",
+     "to",
+     "evidence"
+    ]
+   }
+  },
+  "raw": {
+   "$ref": "#/$defs/path"
+  },
+  "normalised_path": {
+   "$ref": "#/$defs/path"
+  },
+  "delta_due_to_normalisation": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "disagreement_flag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "decision_change_flag": {
+   "type": [
+    "boolean",
+    "null"
+   ]
+  },
+  "human_review": {
+   "type": "object",
+   "required": [
+    "recommended",
+    "reasons"
+   ]
+  },
+  "versions": {
+   "type": "object"
+  },
+  "thresholds": {
+   "type": "object"
+  },
+  "policy": {
+   "type": "string"
+  }
+ },
+ "$defs": {
+  "path": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "required": [
+    "probability_toxic",
+    "is_toxic",
+    "category_probabilities",
+    "category_decisions"
+   ],
+   "properties": {
+    "probability_toxic": {
+     "type": "number",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "is_toxic": {
+     "enum": [
+      0,
+      1
+     ]
+    },
+    "category_probabilities": {
+     "type": "object",
+     "minProperties": 9,
+     "maxProperties": 9
+    },
+    "category_decisions": {
+     "type": "object",
+     "minProperties": 9,
+     "maxProperties": 9
+    }
+   }
+  }
+ }
+}

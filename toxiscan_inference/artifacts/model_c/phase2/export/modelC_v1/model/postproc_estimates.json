@@ -1,0 +1,223 @@
+{
+ "arch": "classical",
+ "condition": "T3",
+ "development_estimates": {
+  "crossfit_calibrated": {
+   "binary_brier": 0.04415705896769722,
+   "binary_log_loss": 0.14911112559592926,
+   "binary_ece": 0.005127284889092336,
+   "ml_macro_brier": 0.05417469029494106,
+   "ml_macro_log_loss": 0.18492675714633677,
+   "ml_macro_ece": 0.011608045169414574,
+   "per_label": {
+    "Vulgar-based": {
+     "brier": 0.05910974157307145,
+     "log_loss": 0.20011382205284498,
+     "ece": 0.018670823406417306,
+     "support": 2184
+    },
+    "Religious-Hostility": {
+     "brier": 0.02102718688834296,
+     "log_loss": 0.08134636900330325,
+     "ece": 0.0047649846646249,
+     "support": 1000
+    },
+    "Troll-based": {
+     "brier": 0.0634412903604281,
+     "log_loss": 0.22095441891989753,
+     "ece": 0.00731085345119432,
+     "support": 1396
+    },
+    "Insult-based": {
+     "brier": 0.09185754897444623,
+     "log_loss": 0.2958559656909312,
+     "ece": 0.02032676336113626,
+     "support": 2510
+    },
+    "Loathe-based": {
+     "brier": 0.08782031115115493,
+     "log_loss": 0.2869941249262505,
+     "ece": 0.0148861703926327,
+     "support": 1952
+    },
+    "Threat-based": {
+     "brier": 0.043176927828834234,
+     "log_loss": 0.15064569337187647,
+     "ece": 0.009154984291291102,
+     "support": 1406
+    },
+    "Race-based": {
+     "brier": 0.022515622588560887,
+     "log_loss": 0.08921841915373376,
+     "ece": 0.00507377871805775,
+     "support": 862
+    },
+    "Sexual-based": {
+     "brier": 0.06290457337011264,
+     "log_loss": 0.21039315049236718,
+     "ece": 0.014757533892991476,
+     "support": 2132
+    },
+    "Political-Chaos": {
+     "brier": 0.0357190099195181,
+     "log_loss": 0.12881885070582624,
+     "ece": 0.009526514346385347,
+     "support": 1326
+    }
+   }
+  },
+  "crossfit_tuned_binary_macro_f1": 0.9404951224206409,
+  "crossfit_tuned_ml_macro_f1": 0.6751114914822056,
+  "crossfit_calibrated_default_ml_macro_f1": 0.634751373646256,
+  "raw": {
+   "binary_brier": 0.044137767838969034,
+   "binary_log_loss": 0.14938123301768938,
+   "binary_ece": 0.006331004708526846,
+   "ml_macro_brier": 0.05876627414645055,
+   "ml_macro_log_loss": 0.20246519547925745,
+   "ml_macro_ece": 0.03863122551132457,
+   "per_label": {
+    "Vulgar-based": {
+     "brier": 0.06135337926210422,
+     "log_loss": 0.21322903759240094,
+     "ece": 0.03154632830018141,
+     "support": 2184
+    },
+    "Religious-Hostility": {
+     "brier": 0.021973462409181105,
+     "log_loss": 0.09101220129097043,
+     "ece": 0.02385601933042336,
+     "support": 1000
+    },
+    "Troll-based": {
+     "brier": 0.06994748964127866,
+     "log_loss": 0.2385528838038008,
+     "ece": 0.04203906930544821,
+     "support": 1396
+    },
+    "Insult-based": {
+     "brier": 0.09906716701005008,
+     "log_loss": 0.32355442475567286,
+     "ece": 0.04912696949688929,
+     "support": 2510
+    },
+    "Loathe-based": {
+     "brier": 0.09989003888320772,
+     "log_loss": 0.3209222161232921,
+     "ece": 0.05825235259130843,
+     "support": 1952
+    },
+    "Threat-based": {
+     "brier": 0.047469220384453684,
+     "log_loss": 0.16796936136687182,
+     "ece": 0.04119301314495283,
+     "support": 1406
+    },
+    "Race-based": {
+     "brier": 0.02504930898815981,
+     "log_loss": 0.10101822853820547,
+     "ece": 0.028945501555795068,
+     "support": 862
+    },
+    "Sexual-based": {
+     "brier": 0.06599252137571751,
+     "log_loss": 0.22329227978222355,
+     "ece": 0.03667512411866924,
+     "support": 2132
+    },
+    "Political-Chaos": {
+     "brier": 0.038153879363902105,
+     "log_loss": 0.14263612605987885,
+     "ece": 0.036046651758253306,
+     "support": 1326
+    }
+   }
+  },
+  "raw_default_binary_macro_f1": 0.9406337673588,
+  "raw_default_ml_macro_f1": 0.6761227764259959
+ },
+ "n_calibration": 14184,
+ "n_parts": 5,
+ "score_type": "log_odds",
+ "policy": "K0",
+ "crossfit_by_script_K0": {
+  "bangla": {
+   "binary_macro_f1": 0.9390847247990106,
+   "ml_macro_f1": 0.6704265986342418,
+   "binary_brier": 0.044459432442275855,
+   "binary_log_loss": 0.14926793146824732,
+   "binary_ece": 0.005081692210943175,
+   "ml_macro_brier": 0.05454221104534482,
+   "ml_macro_log_loss": 0.18597674984582027,
+   "ml_macro_ece": 0.012663035583592545
+  },
+  "banglish": {
+   "binary_macro_f1": 0.9419054678254672,
+   "ml_macro_f1": 0.6798455074948451,
+   "binary_brier": 0.04385468549311859,
+   "binary_log_loss": 0.14895431972361123,
+   "binary_ece": 0.007760719481633497,
+   "ml_macro_brier": 0.0538071695445373,
+   "ml_macro_log_loss": 0.18387676444685327,
+   "ml_macro_ece": 0.012857311604163453
+  },
+  "balanced_ml_macro_f1": 0.6751360530645434,
+  "balanced_binary_macro_f1": 0.9404950963122389
+ },
+ "raw_by_script": {
+  "bangla": {
+   "binary_macro_f1": 0.9396468111575664,
+   "ml_macro_f1": 0.673033113254987,
+   "binary_brier": 0.044416362800090564,
+   "binary_log_loss": 0.1494744808761963,
+   "binary_ece": 0.006393969012153073,
+   "ml_macro_brier": 0.05934911184414932,
+   "ml_macro_log_loss": 0.20402081135710962,
+   "ml_macro_ece": 0.03896540127287429
+  },
+  "banglish": {
+   "binary_macro_f1": 0.9416207255165139,
+   "ml_macro_f1": 0.6792304664770581,
+   "binary_brier": 0.0438591728778475,
+   "binary_log_loss": 0.14928798515918246,
+   "binary_ece": 0.008556109787229607,
+   "ml_macro_brier": 0.058183436448751756,
+   "ml_macro_log_loss": 0.20090957960140524,
+   "ml_macro_ece": 0.038784029681709825
+  },
+  "balanced_ml_macro_f1": 0.6761317898660226,
+  "balanced_binary_macro_f1": 0.9406337683370402
+ },
+ "crossfit_by_script_K1": {
+  "bangla": {
+   "binary_macro_f1": 0.9393655247448213,
+   "ml_macro_f1": 0.6694346469480924,
+   "binary_brier": 0.044458951143353805,
+   "binary_log_loss": 0.14929827739630105,
+   "binary_ece": 0.005142173813811221,
+   "ml_macro_brier": 0.054542588547525944,
+   "ml_macro_log_loss": 0.18597254648176023,
+   "ml_macro_ece": 0.012671638603306936
+  },
+  "banglish": {
+   "binary_macro_f1": 0.9407774186570298,
+   "ml_macro_f1": 0.6783383861887117,
+   "binary_brier": 0.04386227860899382,
+   "binary_log_loss": 0.1489554597538565,
+   "binary_ece": 0.007871778071498942,
+   "ml_macro_brier": 0.05379950234057035,
+   "ml_macro_log_loss": 0.18386257759262353,
+   "ml_macro_ece": 0.012468895751477405
+  },
+  "balanced_ml_macro_f1": 0.673886516568402,
+  "balanced_binary_macro_f1": 0.9400714717009255
+ },
+ "K1_rule": {
+  "balanced_gain": -0.0012495364961413458,
+  "per_script_drop": {
+   "banglish": 0.0015071213061333966,
+   "bangla": 0.000991951686149406
+  },
+  "adopted": false
+ }
+}

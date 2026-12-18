@@ -1,0 +1,17 @@
+{
+  "toxic_labels_in_order": [
+    "Vulgar-based",
+    "Religious-Hostility",
+    "Troll-based",
+    "Insult-based",
+    "Loathe-based",
+    "Threat-based",
+    "Race-based",
+    "Sexual-based",
+    "Political-Chaos"
+  ],
+  "non_toxic_column": "Non-Toxic",
+  "binary_target": "is_toxic",
+  "binary_definition": "is_toxic = 1 if any of the nine toxic labels is 1, else 0 (equals 1 - Non-Toxic for every retained pair)",
+  "multilabel_definition": "nine independent binary targets; non-toxic comments have all nine = 0"
+}

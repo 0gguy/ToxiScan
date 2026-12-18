@@ -1,0 +1,69 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ---- Virtual environments and caches ----
+.venv/
+.venv*/
+venv/
+env/
+.hf_cache/
+
+# ---- Secrets (never commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
+
+# ---- IDE / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Django (future application work) ----
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+*.log
+logs/
+
+# ---- Research data and private material (must never be published) ----
+*.xlsx
+*.xls
+*.xlsm
+*.npz
+*.npy
+*.pt
+*.ckpt
+*.pkl
+*.jsonl
+**/checkpoints/
+**/predictions/
+**/ADMIN_PRIVATE/
+**/human_validation/
+**/fresh_data/
+*PRIVATE*
+
+# ---- Archives and temporary files ----
+*.zip
+*.7z
+*.tar
+*.tar.gz
+*.tmp
+*.bak
+~$*
+
+# Note: toxiscan_inference/tests/smoke_test_results.json is intentionally tracked
+# (a reference run). The frozen package contains no files matching the patterns above;
+# check with:  git check-ignore -v --no-index <path>

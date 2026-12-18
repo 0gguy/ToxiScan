@@ -1,0 +1,37 @@
+{
+ "export_version": "modelA-export-1.0",
+ "created": "2026-12-04 13:34:37",
+ "candidate": "classical_B4cal",
+ "model_version": "modelA-classical_B4cal",
+ "labels": [
+  "Vulgar-based",
+  "Religious-Hostility",
+  "Troll-based",
+  "Insult-based",
+  "Loathe-based",
+  "Threat-based",
+  "Race-based",
+  "Sexual-based",
+  "Political-Chaos"
+ ],
+ "binary_definition": "1 if any of the nine toxic labels is 1",
+ "text_input": "romanised Banglish comment",
+ "normaliser": {
+  "mode": "N2",
+  "version": "p3-norm-1.0",
+  "role": "informational second path"
+ },
+ "split_fingerprint": "5e6569af38ab40f54d7bff763cef797633f968a4cc1d990f3373a35749c0a78c",
+ "python_packages": "see requirements-phase2-lock.txt",
+ "files": {
+  "example_usage.py": "6ae8a5ac270ce256629c9828e39624a248b0ec27e51eaae40d51c28fdac2e0e9",
+  "model/binary.joblib": "198ebf4c26dd398c5c578abb2367f41ec108a79093c88d2040be7a0ad66b141e",
+  "model/calibration.json": "a7a527f5d872bb3b2dc29ee773575d3822b5160756116bc6e333278e0e9b42c5",
+  "model/model_config.json": "15badc3e00854c6cf3d3b282e06f6e1be02cc4c39e2a679190643d765535bdc8",
+  "model/multilabel.joblib": "49d92f996414a8b6383fbf26207ebfcc6ff0cf4c1f115ea2dbef7d11135a8f44",
+  "model/thresholds.json": "58ace4b15a7c6dd8707c3d42ab39fdb2978c998b00e4c30e755370d4cb845d02",
+  "normaliser/dictionary.json": "457aa3a4cdbbae76503cd8c27447b5525a54cabd8012ff175429b5271680aebe",
+  "output_schema.json": "f3e99ef3c0fb1c0130182fc35d8b2594f42b1454b86e0fd94252107b3909d109",
+  "README.md": "0419bb7968a7405a94ec8ebacdd51041134e5f3c38e489567789bf745cd64d65"
+ }
+}

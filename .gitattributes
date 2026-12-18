@@ -1,0 +1,16 @@
+# ToxiScan repository attributes.
+#
+# 1. Frozen inference package: every file is pinned by SHA-256 (PACKAGE_MANIFEST.json and the
+#    runtime's own manifests). Git must never convert line endings there, whatever core.autocrlf
+#    is set to on a contributor's machine.
+toxiscan_inference/** -text
+
+# 2. Binary types (no diff, no line-ending conversion) elsewhere in the repository.
+*.png binary
+*.joblib binary
+*.safetensors binary
+
+# 3. Git LFS: exactly one file. The Model B weights (440,161,832 bytes) exceed GitHub's 100 MB
+#    per-file limit. Every other file is stored as a normal Git object. This line is listed LAST
+#    so that, for this path, its filter/diff/merge values are the ones Git applies.
+toxiscan_inference/artifacts/model_b/phase2/export/modelB_v1/model/model.safetensors filter=lfs diff=lfs merge=lfs -text

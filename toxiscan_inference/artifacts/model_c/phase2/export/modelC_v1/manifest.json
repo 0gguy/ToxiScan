@@ -1,0 +1,51 @@
+{
+  "export_version": "modelC-export-1.0",
+  "bundle": "modelC_v1",
+  "candidate": "C3aug",
+  "model_version": "modelC-modelC_union_lr_aug",
+  "arch": "classical",
+  "labels": [
+    "Vulgar-based",
+    "Religious-Hostility",
+    "Troll-based",
+    "Insult-based",
+    "Loathe-based",
+    "Threat-based",
+    "Race-based",
+    "Sexual-based",
+    "Political-Chaos"
+  ],
+  "binary_definition": "1 if any of the nine toxic labels is 1",
+  "text_input": "one comment, Banglish or Bangla script (mixed accepted, flagged)",
+  "runtime": "toxiscan.model_c.phase2.export_runtime.ToxiScanC",
+  "device": "cpu",
+  "precision": "fp32",
+  "split_fingerprint": "5e6569af38ab40f54d7bff763cef797633f968a4cc1d990f3373a35749c0a78c",
+  "selection_status": "PROVISIONAL recommendation (human review and fresh mixed-script data pending)",
+  "source_bundle": "artifacts/model_c/phase2/models/modelC_union_lr_aug",
+  "pinned_dependencies": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "regex": "2026.12.2",
+    "emoji": "2.16.0",
+    "joblib": "1.6.0"
+  },
+  "files": {
+    "LICENSE_AND_ATTRIBUTION.txt": "1f36e39386edf465f2563f21acfdbdfe1a392379bea2d7792422fe8937d89fad",
+    "model/binary.joblib": "d2544fe4ca14bf7de6e102ed13627f5cbc59fec1440b91d7a5143bff9c72966b",
+    "model/calibration.json": "46d6f0e3f063481def68672df10ec70afe44e7a2dc6fde244b4c7717d3394ecd",
+    "model/model_config.json": "f504bcced9f298daaa76cc48aa0e743b6e2eb9b0a36eafb17377f251a2d090d1",
+    "model/multilabel.joblib": "273c7edc7ac8e745e6225592ec9971a9d11ebc2bebc7fdeb480bac53154f3e33",
+    "model/postproc_estimates.json": "9947c027ba52747bd98755a9a8b0e598fe7622aebdddd25980f36d8965b2d85e",
+    "model/thresholds.json": "9c216e6aadfd9bdb466c35d896b97b6d3eaabcfe0cc2941e72570162dbfed01e",
+    "normaliser/bangla_dictionary.json": "de68e3f127e8f04962970dde7a6b24a6029e99754b42cadff811a03e8f442b55",
+    "normaliser/banglish_dictionary.json": "457aa3a4cdbbae76503cd8c27447b5525a54cabd8012ff175429b5271680aebe",
+    "README.md": "213fd9094d136e51f8329d5b1b77c9f27c66ea104f5b8fcd2ab51d1e12cf2f04"
+  }
+}

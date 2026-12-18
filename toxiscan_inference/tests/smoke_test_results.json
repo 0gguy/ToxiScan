@@ -1,0 +1,148 @@
+{
+ "models": [
+  "A",
+  "B",
+  "C"
+ ],
+ "passed": 85,
+ "total": 85,
+ "all_passed": true,
+ "inputs": {
+  "A:banglish": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 0
+  },
+  "A:bangla": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 2
+  },
+  "A:mixed": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 1
+  },
+  "A:empty": {
+   "status": "empty",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "A:whitespace": {
+   "status": "empty",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "A:unsupported_script": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 1
+  },
+  "A:emoji_only": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 2
+  },
+  "A:invalid_type": {
+   "status": "invalid_type",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "A:too_long": {
+   "status": "too_long",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "B:banglish": {
+   "status": "unsupported_script",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "B:bangla": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 0
+  },
+  "B:mixed": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 1
+  },
+  "B:empty": {
+   "status": "empty",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "B:whitespace": {
+   "status": "empty",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "B:unsupported_script": {
+   "status": "unsupported_script",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "B:emoji_only": {
+   "status": "unsupported_script",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "B:invalid_type": {
+   "status": "invalid_type",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "B:too_long": {
+   "status": "too_long",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "C:banglish": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 0
+  },
+  "C:bangla": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 0
+  },
+  "C:mixed": {
+   "status": "ok",
+   "scored": true,
+   "model_warnings": 0
+  },
+  "C:empty": {
+   "status": "empty",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "C:whitespace": {
+   "status": "empty",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "C:unsupported_script": {
+   "status": "unsupported_script",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "C:emoji_only": {
+   "status": "unsupported_no_letters",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "C:invalid_type": {
+   "status": "invalid_type",
+   "scored": false,
+   "model_warnings": 1
+  },
+  "C:too_long": {
+   "status": "too_long",
+   "scored": false,
+   "model_warnings": 1
+  }
+ },
+ "failures": []
+}

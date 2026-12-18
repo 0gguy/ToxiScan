@@ -1,0 +1,52 @@
+{
+ "arch": "classical",
+ "family": "C3",
+ "family_id": "modelC_union_lr",
+ "description": "C3 union word+char_wb TF-IDF LR + dual-script augmentation",
+ "condition": "T3",
+ "score_type": "log_odds",
+ "labels": [
+  "Vulgar-based",
+  "Religious-Hostility",
+  "Troll-based",
+  "Insult-based",
+  "Loathe-based",
+  "Threat-based",
+  "Race-based",
+  "Sexual-based",
+  "Political-Chaos"
+ ],
+ "binary_target": "is_toxic",
+ "binary_definition": "1 if any of the nine toxic labels is 1",
+ "text_input": "one text instance (any script)",
+ "prep": "P1",
+ "emoji": "E2",
+ "hyperparameters": {
+  "binary": [
+   16.0,
+   "balanced"
+  ],
+  "multilabel": [
+   4.0,
+   "balanced"
+  ]
+ },
+ "augmentation": {
+  "salt": "mc2-aug",
+  "per_instance": "at most one SYN-or-TYP S1-or-S2 variant (group/severity by hash)",
+  "banglish_generator": "Model A p3-perturb-1.0",
+  "bangla_generator": "Model B mb2-perturb-1.0",
+  "n_original_instances": 14184,
+  "n_augmented_instances": 14148,
+  "aug_by_script": {
+   "banglish": 7086,
+   "bangla": 7062
+  }
+ },
+ "fitting_data": "all official training instances (14184) + 14148 synthetic variants (same pairs/labels)",
+ "calibration_data": "out-of-fold scores (5 pair-level group-aware folds; fold-internal augmentation/dictionaries)",
+ "split_fingerprint": "5e6569af38ab40f54d7bff763cef797633f968a4cc1d990f3373a35749c0a78c",
+ "model_version": "modelC-modelC_union_lr_aug",
+ "seed": 42,
+ "refit_seconds": 25.04254619999847
+}

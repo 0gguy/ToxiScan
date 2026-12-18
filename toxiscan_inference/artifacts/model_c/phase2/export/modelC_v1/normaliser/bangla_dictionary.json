@@ -1,0 +1,34 @@
+{
+ "mapping": {
+  "ফেললো": "ফেলল",
+  "দিব": "দিবো"
+ },
+ "clusters": {
+  "ফেলল": [
+   "ফেলল",
+   "ফেললো"
+  ],
+  "দিবো": [
+   "দিব",
+   "দিবো"
+  ]
+ },
+ "meta": {
+  "version": "mb2-spelldict-1.0",
+  "n_texts": 7092,
+  "n_types": 10641,
+  "n_tokens": 71220,
+  "n_aligned_rows": 7073,
+  "n_candidates": 160,
+  "n_accepted": 2,
+  "n_clusters": 2,
+  "reasons": {
+   "ambiguous_both_frequent": 20,
+   "conflicting_alignment": 67,
+   "insufficient_dominance": 65,
+   "protected": 3,
+   "no_alignment_ratio_ge5": 2,
+   "no_alignment_ratio_lt5": 3
+  }
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "arch": "classical",
+  "family": "B4_word+charwb_SVM",
+  "score_type": "margin",
+  "labels": [
+    "Vulgar-based",
+    "Religious-Hostility",
+    "Troll-based",
+    "Insult-based",
+    "Loathe-based",
+    "Threat-based",
+    "Race-based",
+    "Sexual-based",
+    "Political-Chaos"
+  ],
+  "binary_target": "is_toxic",
+  "binary_definition": "1 if any of the nine toxic labels is 1",
+  "text_input": "text_banglish",
+  "preprocessing": "E0 (TF-IDF lowercasing only)",
+  "split_fingerprint": "5e6569af38ab40f54d7bff763cef797633f968a4cc1d990f3373a35749c0a78c",
+  "model_version": "modelA-classical_B4cal",
+  "model_source": {
+    "binary": {
+      "C": 0.3,
+      "class_weight": "balanced",
+      "source": "phase1_model_reused"
+    },
+    "multilabel": {
+      "C": 0.3,
+      "class_weight": "balanced",
+      "source": "phase1_model_reused"
+    }
+  },
+  "seed": 42
+}
