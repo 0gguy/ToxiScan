@@ -1,0 +1,9 @@
+Model weights fine-tuned from csebuetnlp/banglabert (revision 9ce791f3...).
+BanglaBERT licence: CC BY-NC-SA 4.0 (Bhattacharjee et al., "BanglaBERT: Language Model Pretraining and
+Benchmarks for Low-Resource Language Understanding Evaluation in Bangla", Findings of NAACL 2022).
+Use: NON-COMMERCIAL ACADEMIC use only (authorised by the project owner). Commercial deployment is NOT authorised.
+Derivative weights must be shared under the same licence (ShareAlike) if redistributed.
+Training data: ToxiScan dataset (Mendeley DOI 10.17632/23dp3t88vk.1, CC BY 4.0), text_bangla column
+(a transliteration of romanised Banglish comments).
+
+Outputs are advisory only; a human moderator decides.

@@ -1,0 +1,48 @@
+{
+  "export_version": "modelB-export-1.0",
+  "bundle": "modelB_v1",
+  "candidate": "R9c",
+  "model_version": "modelB-R9c-20261208",
+  "labels": [
+    "Vulgar-based",
+    "Religious-Hostility",
+    "Troll-based",
+    "Insult-based",
+    "Loathe-based",
+    "Threat-based",
+    "Race-based",
+    "Sexual-based",
+    "Political-Chaos"
+  ],
+  "text_input": "text_bangla",
+  "runtime": "toxiscan.model_b.phase2.export_runtime.ToxiScanB",
+  "device": "cpu",
+  "precision": "fp32",
+  "split_fingerprint": "5e6569af38ab40f54d7bff763cef797633f968a4cc1d990f3373a35749c0a78c",
+  "selection_status": "PROVISIONAL (human linguistic review and fresh native-Bangla data pending)",
+  "pinned_dependencies": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.26.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "regex": "2026.12.2",
+    "emoji": "2.16.0",
+    "joblib": "1.6.0"
+  },
+  "files": {
+    "LICENSE_AND_ATTRIBUTION.txt": "09c350872dead6805eb0f34601f69c35d00a52e7dbcf2fd585e1561dc2ddf3c1",
+    "model/calibration.json": "73af4b1a01b8cdbfb79d9983cb8ce77918c748f8234d9d988529b431757a6aa8",
+    "model/encoder_config/config.json": "74a0d16b9d3c0cd4ecd69f2764d17e88fe14762a7ac954ee4bd10654f8dbf806",
+    "model/model.safetensors": "946e3e59932d857d1ac0590d8ba665f494cb521bc0305287d1dd9b681c2e4e00",
+    "model/model_config.json": "d138d3e776dd0d914ad0cc7e6c1cf3eec8a675a7dd806e1dd0141739495fcfdf",
+    "model/thresholds.json": "e43106ff61f1efffff2329fa1ff2f8542b2d4548ffba25c2dd8e58a83823d0c1",
+    "model/tokenizer/tokenizer.json": "71b1dbb2e66e4c576c885b5f1975acd2ef6faeed85d9f30a2ce4b3a2a5c3b14d",
+    "model/tokenizer/tokenizer_config.json": "67a312159079bb87c319fdf3d7e036c942d1dfd591835325c98eba7620f58d78",
+    "normaliser/dictionary.json": "247aa4c76dedb6c3ec9cfeecc3f2a9f44c8711be59b685fbb1b9e4eb95ec7bcb",
+    "README.md": "f6404f924ab9a612b04b543bb992319081856a0ce9710e2ff58f0ad7361d3dbb"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "method": "temperature_scaling",
+  "t_binary": 1.9956588968107771,
+  "t_multilabel_shared": 1.2577332344038372,
+  "formula": "p = sigmoid(logit / T)"
+}
