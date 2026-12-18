@@ -17,7 +17,8 @@
 | D12 | Publish all three frozen models. Model B (R9c) is redistributed for non-commercial academic purposes under CC BY-NC-SA 4.0, with attribution and a changes notice in `toxiscan_inference/LICENSE_NOTICES.md` (2026-12-18) |
 | D13 | Only the Model B weights file is stored with Git LFS; every other file is a normal Git object (2026-12-18) |
 | D14 | The repository stays **public** (instructor requirement) and the release goes to `main`. No new repository-wide licence is authorised at this time (2026-12-18) |
-| D15 | Release status: five release commits plus one documentation-only status commit exist locally. GitHub publication and remote-clone verification were pending when this record was committed |
+| D15 | Release published to `main` (2026-12-18) and verified from a fresh clone of the public repository; see `PROGRESS.md` for the evidence and its limits (Python 3.13.1 / Windows 10 / CPU only) |
+| D16 | Attribution correction (2026-12-18): the automatically generated AI co-author trailers were removed from the six release commit messages by a one-time, owner-authorised rewrite of `main` (messages only; file trees, authors, dates, models and LFS objects unchanged). Future commits in this project carry no automatic AI co-author trailer. AI assistance is acknowledged in the `README.md` section "AI Assistance", and the research-method disclosures (AI-assisted annotation) are unchanged |
 
 ## Proposed (awaiting approval)
 | # | Proposal |

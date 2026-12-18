@@ -10,9 +10,10 @@
 | Human linguistic spelling review | **Deferred** |
 | Consolidated documentation (`docs/`) | **Complete** |
 | Portable inference package (`toxiscan_inference/`) | **Complete and verified** locally (Python 3.13.1, Windows 10, CPU) |
-| GitHub release | **Prepared and verified locally.** The five release commits and this status commit exist locally. The owner approved publishing all three models to `main` (Model B under CC BY-NC-SA 4.0, non-commercial academic use). **GitHub publication and remote-clone verification were pending when this file was committed**; this row is updated once they are done |
+| GitHub release | **Published** to `main` of https://github.com/ashrafulomi36-prog/Toxiscan (public), all three models, Model B under CC BY-NC-SA 4.0 for non-commercial academic use, weights stored with Git LFS. **Verified from a fresh clone of the public GitHub URL** (2026-12-18): Model B's real 440,161,832-byte weights downloaded through Git LFS, package checksums OK for all models and for A and C, smoke tests 85/85 (all models) and 58/58 (A and C), README example OK. That clone was made before a message-only history correction (below); afterwards the remote HEAD, commit messages, README and unchanged LFS pointer and object were re-verified, but the full fresh-clone run was not repeated. Only Python 3.13.1 / Windows 10 / CPU was tested |
+| Git history | **Corrected once, message-only.** The automatic AI co-author trailers were removed from the six release commits (every file tree, author, committer and date unchanged); a README "AI Assistance" acknowledgement was added in a following commit. Earlier commit hashes may remain reachable on GitHub for a while |
 | Django application | **Not started.** The remote repository was empty when inspected (no teammate work existed) |
 
 ## Log
-* ML release prepared, committed locally (five release commits plus this status commit) and verified from a fresh local clone. Not yet published to GitHub when this entry was written.
+* 2026-12-18: ML release published to GitHub `main` and verified from a fresh GitHub clone; history then corrected once (message-only, trees unchanged) and re-verified. Django development has not started.
 * *(Teammate: add one dated line per completed phase.)*
