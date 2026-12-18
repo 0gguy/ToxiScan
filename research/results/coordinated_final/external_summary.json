@@ -1,0 +1,36 @@
+{
+ "overlap": {
+  "tb_olid": {
+   "n_total": 5000,
+   "n_excluded": 5,
+   "n_heldout_overlap": 0
+  },
+  "boc": {
+   "n_total": 44001,
+   "n_dev_overlap": 344,
+   "n_heldout_overlap": 47,
+   "n_excluded": 390
+  }
+ },
+ "skipped": {
+  "karim_v2": "EXCLUDED: 2.2% development overlap already exceeds Model B's frozen 1% policy; the policy is not relaxed; no scoring"
+ },
+ "datasets": {
+  "tb_olid": "completed",
+  "mendeley_58sff5bdxd": "completed",
+  "boc": "completed"
+ },
+ "failures": [],
+ "prerequisites": {
+  "model_a_external_tables": "completed",
+  "model_c_external_predictions": "completed",
+  "model_b_boc_predictions": "completed"
+ },
+ "boc_paired_C3aug_minus_R9c": {
+  "estimate": -0.044983767213048975,
+  "ci_low": -0.04910605036944423,
+  "ci_high": -0.040989855448575675,
+  "n_boot": 2000
+ },
+ "status": "complete"
+}

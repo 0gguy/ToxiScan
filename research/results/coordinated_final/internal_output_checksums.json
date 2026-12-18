@@ -1,0 +1,23 @@
+{
+ "clean_metrics.csv": "a16383bf5344878dbca2f4b7b1a47ca07820996c35a5dc93a76e31efb45f5587",
+ "comparisons_descriptive.csv": "698b171f91ed19d3beed81154db3afffec884f87097f5583bbdd7e3e18de5e65",
+ "comparisons_primary.csv": "a20f8f2826cb65fd43d61cca0ae250148d341b37c9ad5eb0f75791043df90158",
+ "comparisons_secondary.csv": "03998bf5d2d3f3e78dc1a82da886c93124d5b43813c3aea836eba5b2da431752",
+ "consistency_metrics.csv": "5cd04e3a99583e3f3cf116031652c1924eabeeecd7dfd8792964ed83e2edb351",
+ "internal_run.json": "3ad3ad9820301a6e15ea2ba7dc077d59ceb7d3b969877c786b6d1e436f1b16fe",
+ "long_input_metrics.csv": "1e0fe2bb15682616f2681c883c39ffafb925910655e308c9d3c1fff87ed45cb1",
+ "model_a_thresholds_used.json": "74d77ce9630d4f6942d72ede8d78f118583fc219e2bef59ed02be96aea974ae8",
+ "perturbation_coverage_bangla.csv": "f3f3d105c107e6398fd7a03cd2f6ad8a81c3a1f3fc17d6c092d79b4be1109a8f",
+ "perturbation_coverage_banglish.csv": "65ea074a2f0bcdb1abb4fe174ca16702169853c43b1f0dcb200ae9ce4a165f27",
+ "perturbation_provenance_bangla.csv": "7e5335e62dd6145aa17d112b511196ef4bcb96ccc86d610437c70e759e82dc85",
+ "perturbation_provenance_banglish.csv": "36053ff3216747a019fe2472927220465dda685d66a004f5e3213292b91198a9",
+ "predictions/B2b_aug.npz": "97064e5852575c32c05f5856e39a87d981e23c58b828d6307f42b2bc67acfa9e",
+ "predictions/C3aug.npz": "c28141c450e84d2a79b559c3c2cb6065a55b89f73acd7a996343ed4086177603",
+ "predictions/C4.npz": "ad4373fef33ec8dc365712f7b92af798195b673fddf015ea757b3477c9b8cbe7",
+ "predictions/F5c.npz": "d9521a751f59f27b1e18674cfd2d5b723600074c928900faad4dc677b1406cbf",
+ "predictions/MODEL_A_saved.npz": "044bbf3fe875f5458fdbb277fb773ce806064c283f58514782ac1dae1463972a",
+ "predictions/R9.npz": "2ea9d0da5bd955e75c4979299b40478ae3476e71ae6050341c99f7e8955cbdb2",
+ "predictions/R9c.npz": "8ff74a8b37372d2ccd7a902c64d8290cffc831022921afb10a1746caa69b75fc",
+ "robustness_metrics.csv": "2bc7edfc56673c2db3f35828cebce95323368b661d167bed132256c143f9283d",
+ "test_labels_pair_aligned.npz": "950c56d79ca8f4669ec743f5f86e9445f21105970155af8313c9f5ec78a12933"
+}

@@ -1,0 +1,2 @@
+comparison,estimate,ci_low,ci_high,n_boot
+"BOC binary macro-F1, C3aug minus R9c (paired row bootstrap, common B/C cohort)",-0.044983767213048975,-0.04910605036944423,-0.040989855448575675,2000

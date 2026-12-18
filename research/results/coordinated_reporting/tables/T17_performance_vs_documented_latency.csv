@@ -1,0 +1,11 @@
+system,script,latency_ms,src,ml_macro_f1_test
+B4cal,banglish,6.4,MODEL_C_PHASE_2_REPORT.md cross-model table (Model A export single call),0.6532282410020204
+R9c,bangla,20.8,MODEL_B_PHASE_2_REPORT.md (export median),0.6990751133762821
+B2b_aug,bangla,1.8,MODEL_B_PHASE_2_REPORT.md (export median),0.6703133432806282
+F5c,bangla,22.6,MODEL_B_PHASE_2_REPORT.md (export median),0.6560104272271504
+C3aug,banglish,3.0,MODEL_C_PHASE_2_REPORT.md (export median),0.6628272260152424
+C3aug,bangla,3.0,MODEL_C_PHASE_2_REPORT.md (export median),0.6635173271203587
+C4,banglish,3.0,MODEL_C_PHASE_2_REPORT.md (export median),0.6637474806498609
+C4,bangla,3.0,MODEL_C_PHASE_2_REPORT.md (export median),0.6687701591197296
+R9,banglish,23.0,MODEL_C_PHASE_2_REPORT.md (export median),0.6706319737304428
+R9,bangla,23.0,MODEL_C_PHASE_2_REPORT.md (export median),0.7037518138933355

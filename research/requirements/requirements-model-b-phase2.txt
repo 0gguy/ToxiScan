@@ -1,0 +1,19 @@
+# Model B Prompt 2 - main .venv (UNCHANGED from Prompt 1; no packages added or upgraded)
+# Python 3.13.1, CUDA via torch cu130. Exact lock: requirements-model-b-phase2-lock.txt
+torch==2.14.0+cu130
+transformers==5.26.0
+tokenizers==0.23.3
+safetensors==0.8.0
+scikit-learn==1.9.1
+numpy==2.5.5
+scipy==1.18.1
+pandas==3.1.2
+regex==2026.12.2
+emoji==2.16.0
+joblib==1.6.0
+matplotlib==3.11.2
+plotly==7.2.0
+psutil==7.2.2
+openpyxl==3.1.5
+nbconvert==7.17.2
+pytest==9.2.0

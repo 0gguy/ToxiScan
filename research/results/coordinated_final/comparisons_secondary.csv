@@ -1,0 +1,7 @@
+id,type,metric,script,a,b,description,conditions,estimate,group_ci_low,group_ci_high,block_ci_low,block_ci_high,p_two_sided_boot,n_group_clusters,n_block_clusters,n_boot,p_holm,condition
+S1,clean_diff,binary_macro_f1,banglish,C3aug,SPEC,"binary macro-F1, Banglish: C3aug minus B4cal",,0.004561886972784146,-0.0026217331966236074,0.011743286068683505,-0.0034051774338127116,0.01446178680069795,0.235,1534,21,2000,1.0,
+S2,clean_diff,binary_macro_f1,bangla,C3aug,SPEC,"binary macro-F1, Bangla: C3aug minus R9c",,-0.007185119392491668,-0.019021548551129353,0.004562192966770977,-0.021113724594373207,0.00629216138233575,0.209,1534,21,2000,1.0,
+S3,balanced_clean_diff,binary_macro_f1,,C3aug,SPEC,balanced binary macro-F1: C3aug minus A+B,,-0.001311616209853761,-0.008475795546956554,0.0055357396037566285,-0.010225604778721692,0.00784662129656917,0.7,1534,21,2000,1.0,
+S4,degradation_diff,ml_macro_f1,banglish,C3aug,SPEC,TYP-S2 Banglish ML degradation: C3aug minus B4cal,,-0.01877438601508008,-0.03217246709713007,-0.004886895314198564,-0.037851262903529304,-0.0032974338080326,0.005,1534,21,2000,0.03,TYP-S2
+S5,degradation_diff,ml_macro_f1,bangla,C3aug,SPEC,TYP-S2 Bangla ML degradation: C3aug minus R9c,,-0.00992162572580546,-0.02779712478840838,0.008525764039085613,-0.036494020358765665,0.014986519706319744,0.284,1534,21,2000,1.0,TYP-S2
+S6,worst_clean_diff,ml_macro_f1,,C3aug,SPEC,worst-script clean ML macro-F1: C3aug minus A+B,,0.009598985013221983,-0.00539179379925199,0.021017940522662266,-0.009171397871765036,0.021861955832100013,0.267,1534,21,2000,1.0,

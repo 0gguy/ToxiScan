@@ -1,0 +1,33 @@
+# ToxiScan Model B (text_bangla) - Prompt 1 direct requirements.
+# Exact environment: requirements-model-b-lock.txt (pip freeze of the project .venv, 2026-12-07).
+# No package was added or upgraded for Model B: the lock is byte-for-byte the same package set as
+# requirements-phase2-lock.txt (Model A). Python 3.13.1, Windows 10, RTX 3060 8 GB.
+#
+# torch CUDA wheel (bundles its CUDA 13.0 runtime; no system toolkit needed):
+#   .venv\Scripts\python.exe -m pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
+torch==2.14.0
+transformers==5.26.0
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.5.0
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.5
+pandas==3.1.2
+joblib==1.6.0
+emoji==2.16.0
+regex==2026.12.2
+openpyxl==3.1.5
+matplotlib==3.11.2
+plotly==7.2.0
+psutil==7.2.2
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+pytest==9.2.0
+#
+# Pretrained checkpoints (public downloads, pinned revisions; trust_remote_code is never enabled):
+#   FacebookAI/xlm-roberta-base @ e73636d4f797dec63c3081bb6ed5c7b0bb3f2089  (MIT)
+#   csebuetnlp/banglabert       @ 9ce791f330578f50da6bc52b54205166fb5d1c8c  (CC BY-NC-SA 4.0 - non-commercial)
+# Deliberately NOT installed: csebuetnlp "normalizer" (pins emoji==1.4.2 / ftfy==6.0.3, no repository licence);
+# Model B's P2 approximates it with NFKC + quote unification (documented in the report).

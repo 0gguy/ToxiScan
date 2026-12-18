@@ -1,0 +1,7 @@
+# Isolated .venv_normalizer (official csebuetnlp/normalizer @ d405944d, CC BY-NC-SA 4.0). Parity checks only;
+# never imported by the main .venv or by the export.
+emoji==1.4.2
+ftfy==6.0.3
+# normalizer: installed from a local checkout of csebuetnlp/normalizer@d405944d (CC BY-NC-SA 4.0) in an isolated venv; local path removed for release
+regex==2026.12.6
+wcwidth==0.9.6

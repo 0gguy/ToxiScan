@@ -1,0 +1,16 @@
+# PLAN ONLY - NOT INSTALLED IN THE PROJECT .venv DURING PHASE 1.
+# Phase 2 (transformers) GPU stack for the RTX 3060 (compute capability 8.6, 8 GB VRAM).
+#
+# Evidence gathered in Phase 1 (read-only):
+#   * NVIDIA driver 610.88, driver CUDA API (UMD) 13.3 -> supports CUDA 13.0 wheels.
+#   * The machine's global Python 3.13.1 already has torch 2.14.0+cu130 that ran a 2000x2000 matmul on
+#     the GPU successfully (cudnn 9.24, bf16 supported). No system CUDA toolkit (nvcc) is installed and none
+#     is needed: PyTorch wheels bundle their CUDA runtime.
+#
+# Install into the project venv in Phase 2 with (approx. 3 GB download):
+#   .venv\Scripts\python.exe -m pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cu130
+#   then verify:  python -c "import torch; print(torch.cuda.is_available()); x=torch.randn(512,512,device='cuda'); print((x@x).sum())"
+#
+# Transformer libraries (versions to be pinned after compatibility check in Phase 2):
+#   transformers, datasets, accelerate, evaluate, sentencepiece
+torch==2.14.0

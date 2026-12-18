@@ -1,0 +1,29 @@
+{
+ "run_id": "COORD-20261213-03",
+ "seconds_internal": 1666.0,
+ "timing_s": {
+  "R9c": 345.0,
+  "B2b_aug": 7.6,
+  "F5c": 447.7,
+  "C3aug": 13.4,
+  "C4": 12.4,
+  "R9": 749.7
+ },
+ "n_test_pairs": 1534,
+ "selected_unchanged": {
+  "model_a": "B4cal",
+  "model_b": "R9c",
+  "model_c": "C3aug"
+ },
+ "precision": "CPU float32",
+ "seconds": 1725.3,
+ "internal_evaluation": "complete_and_verified",
+ "external_evaluation": "complete",
+ "external_datasets": {
+  "tb_olid": "completed",
+  "mendeley_58sff5bdxd": "completed",
+  "boc": "completed"
+ },
+ "completion_status": "complete",
+ "failure_policy": "toxiscan-coordinated-failure-policy-rev2"
+}

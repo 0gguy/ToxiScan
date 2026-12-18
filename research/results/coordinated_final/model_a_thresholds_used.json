@@ -1,0 +1,114 @@
+{
+ "B4cal": {
+  "binary_threshold": 0.5,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.25,
+   "Religious-Hostility": 0.25,
+   "Troll-based": 0.25,
+   "Insult-based": 0.25,
+   "Loathe-based": 0.25,
+   "Threat-based": 0.25,
+   "Race-based": 0.25,
+   "Sexual-based": 0.25,
+   "Political-Chaos": 0.25
+  }
+ },
+ "B3o": {
+  "binary_threshold": 0.55,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.298,
+   "Religious-Hostility": 0.386,
+   "Troll-based": 0.203,
+   "Insult-based": 0.25,
+   "Loathe-based": 0.202,
+   "Threat-based": 0.343,
+   "Race-based": 0.34,
+   "Sexual-based": 0.298,
+   "Political-Chaos": 0.25
+  }
+ },
+ "B2a": {
+  "binary_threshold": 0.5,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.3,
+   "Religious-Hostility": 0.3,
+   "Troll-based": 0.3,
+   "Insult-based": 0.3,
+   "Loathe-based": 0.3,
+   "Threat-based": 0.3,
+   "Race-based": 0.3,
+   "Sexual-based": 0.3,
+   "Political-Chaos": 0.3
+  }
+ },
+ "B3_matched": {
+  "binary_threshold": 0.5,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.403,
+   "Religious-Hostility": 0.35,
+   "Troll-based": 0.3,
+   "Insult-based": 0.336,
+   "Loathe-based": 0.234,
+   "Threat-based": 0.446,
+   "Race-based": 0.323,
+   "Sexual-based": 0.266,
+   "Political-Chaos": 0.243
+  }
+ },
+ "XLMR": {
+  "binary_threshold": 0.4,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.687,
+   "Religious-Hostility": 0.625,
+   "Troll-based": 0.579,
+   "Insult-based": 0.55,
+   "Loathe-based": 0.484,
+   "Threat-based": 0.463,
+   "Race-based": 0.55,
+   "Sexual-based": 0.686,
+   "Political-Chaos": 0.522
+  }
+ },
+ "B3n": {
+  "binary_threshold": 0.5,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.25,
+   "Religious-Hostility": 0.25,
+   "Troll-based": 0.25,
+   "Insult-based": 0.25,
+   "Loathe-based": 0.25,
+   "Threat-based": 0.25,
+   "Race-based": 0.25,
+   "Sexual-based": 0.25,
+   "Political-Chaos": 0.25
+  }
+ },
+ "B3aug": {
+  "binary_threshold": 0.55,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.3,
+   "Religious-Hostility": 0.3,
+   "Troll-based": 0.3,
+   "Insult-based": 0.3,
+   "Loathe-based": 0.3,
+   "Threat-based": 0.3,
+   "Race-based": 0.3,
+   "Sexual-based": 0.3,
+   "Political-Chaos": 0.3
+  }
+ },
+ "ENS": {
+  "binary_threshold": 0.5,
+  "multilabel_thresholds": {
+   "Vulgar-based": 0.469,
+   "Religious-Hostility": 0.475,
+   "Troll-based": 0.342,
+   "Insult-based": 0.293,
+   "Loathe-based": 0.334,
+   "Threat-based": 0.342,
+   "Race-based": 0.4,
+   "Sexual-based": 0.4,
+   "Political-Chaos": 0.315
+  }
+ }
+}

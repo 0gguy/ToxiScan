@@ -1,0 +1,5 @@
+dataset,model,source,cohort,n,positive_rate,binary_macro_f1,precision,recall,fpr,fnr,binary_ece,predicted_toxic_rate
+mendeley_58sff5bdxd,C3aug,"Model C NEW scoring (exploratory, not independent)",Model A post-exclusion cohort,4453,0.5200988097911521,0.6325669391580077,0.6227839789888379,0.8190846286701209,0.5376696303228825,0.18091537132987912,0.20476611117162793,0.6840332360206602
+mendeley_58sff5bdxd,C4,"Model C NEW scoring (exploratory, not independent)",Model A post-exclusion cohort,4453,0.5200988097911521,0.6225987884391788,0.6158396319421623,0.809153713298791,0.5470285446888161,0.19084628670120898,0.22462081570099474,0.6833595328991691
+mendeley_58sff5bdxd,R9,"Model C NEW scoring (exploratory, not independent)",Model A post-exclusion cohort,4453,0.5200988097911521,0.6227916424954443,0.6149187121453618,0.832901554404145,0.5652784277023866,0.16709844559585493,0.2828247537725478,0.7044688973725578
+mendeley_58sff5bdxd,B4cal,Model A saved AGGREGATE,Model A post-exclusion cohort,4453,,0.6255867077399289,,,,,,
