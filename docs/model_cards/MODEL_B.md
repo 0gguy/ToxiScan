@@ -6,7 +6,7 @@
 
 > ## ⚠ LICENCE — NON-COMMERCIAL ONLY
 > The weights are **fine-tuned from `csebuetnlp/banglabert` and are licensed CC BY-NC-SA 4.0**. Use is limited to **non-commercial academic use with attribution**; derivative weights must be shared under the **same licence (ShareAlike)** if redistributed.
-> **Commercial deployment is not authorised.** Do not publish the weights without an owner decision. (`LICENSE_AND_ATTRIBUTION.txt` in the bundle.)
+> **Commercial deployment is not authorised.** The project owner approved public redistribution of these weights (via Git LFS in the public ToxiScan repository) for non-commercial academic purposes only, subject to CC BY-NC-SA 4.0 (attribution, non-commercial, ShareAlike). Attribution, source links and the changes made are in [`toxiscan_inference/LICENSE_NOTICES.md`](../../toxiscan_inference/LICENSE_NOTICES.md). (`LICENSE_AND_ATTRIBUTION.txt` in the bundle.)
 
 | | |
 |---|---|

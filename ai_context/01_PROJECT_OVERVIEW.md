@@ -43,7 +43,7 @@ spelling perturbations. These perturbations were not validated by a linguist.
 * **ML research: complete.** Models selected and frozen; one coordinated held-out evaluation completed; documentation and a
   portable inference package prepared.
 * **Fresh-data evaluation: not executed (owner decision).** Human linguistic spelling review: deferred.
-* **GitHub release:** prepared locally and awaiting owner approval (nothing is pushed until the owner approves).
+* **GitHub release:** prepared, committed and verified locally. The owner approved publishing all three models to `main`; GitHub publication and remote-clone verification were pending when this file was committed. See `PROGRESS.md` for the current status.
 * **Django application: not started** in this repository. That is the next phase.
 
 ## Responsibilities

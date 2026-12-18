@@ -44,6 +44,6 @@ Most historical candidates are **not released**. Only A = B4cal, B = R9c and C =
 13. **Fresh-data model evaluation [skipped: owner decision].** No model scored any fresh comment. No such results exist.
 14. **Human linguistic spelling review [deferred].**
 15. **Documentation and portable inference handover [done]:** `docs/`, `toxiscan_inference/`.
-16. **GitHub release preparation [prepared; awaiting owner approval].**
+16. **GitHub release preparation [prepared and committed locally; publication and remote verification were pending when written; see `PROGRESS.md`].**
 
 For full detail, see `docs/RESEARCH_REPORT.md` and `docs/RESEARCH_EVIDENCE_INDEX.md`.

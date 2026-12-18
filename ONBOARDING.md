@@ -1,7 +1,7 @@
 # Onboarding — Django teammate setup
 
-These are the expected steps. They have **not yet been tested on your machine**, and the repository content is only available after
-the owner approves and pushes the release. Steps marked *(unverified)* depend on things that could not be checked in advance.
+These are the expected steps. They have **not yet been tested on your machine**, and the repository content is only available once the
+release has been published to GitHub (see `PROGRESS.md` for the current status). Steps marked *(unverified)* depend on things that could not be checked in advance.
 
 ## 1. Install the tools
 * **Git:** https://git-scm.com/downloads. Check with `git --version`.
