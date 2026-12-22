@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}About · ToxiScan{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>About ToxiScan</h1>
+  <p class="lede">A research prototype that estimates toxicity in Banglish, Bangla and mixed-script comments.</p>
+</section>
+
+<section class="block prose">
+  <h2>The project</h2>
+  <p>ToxiScan comes from a CSE 466 academic project. The machine-learning work (data preparation, three models, evaluation and documentation) was completed in the research repository; this website only calls those finished, frozen models. It does not train, change or re-tune anything.</p>
+  <p>For each comment, a model returns an overall toxic or non-toxic prediction and a separate prediction for nine categories: Vulgar-based, Religious-Hostility, Troll-based, Insult-based, Loathe-based, Threat-based, Race-based, Sexual-based and Political-Chaos. A comment can have none, one or several categories.</p>
+</section>
+
+<section class="block">
+  <h2>The models</h2>
+  <div class="grid3">
+    {% for m in models %}
+    <article class="card"><p class="eyebrow">{{ m.name }}</p><h3>{{ m.kind }}</h3>
+      <p class="small"><strong>Input:</strong> {{ m.input }}</p><p class="small">{{ m.blurb }}</p></article>
+    {% endfor %}
+  </div>
+  <p class="muted small">The models were trained on one corpus of Banglish comments with a transliterated Bangla version (Mendeley Data, DOI 10.17632/23dp3t88vk.1, CC BY 4.0). The Bangla text is a transliteration of the Banglish, not independently written Bangla.</p>
+</section>
+
+{% if benchmarks %}
+<section class="block">
+  <h2>Benchmark results</h2>
+  <p class="small">Held-out test set of {{ benchmarks.n_pairs }} comment pairs (run {{ benchmarks.run_id }}), copied unchanged from the project's saved evaluation. {{ benchmarks.note }}.</p>
+  <div class="table-wrap">
+    <table>
+      <caption class="sr">Held-out test benchmark by model and input type</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Input</th><th scope="col">Overall macro-F1</th><th scope="col">Category macro-F1</th></tr></thead>
+      <tbody>{% for r in benchmarks.rows %}<tr><th scope="row">{{ r.model }}</th><td>{{ r.input }}</td><td>{{ r.binary_f1 }}</td><td>{{ r.ml_f1 }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <p class="muted small">These are benchmark scores over a whole test set. They are not the probability shown for any single comment.</p>
+</section>
+{% endif %}
+
+<section class="block prose">
+  <h2>How to read a result</h2>
+  <ul>
+    <li><strong>Probability</strong> is the model's calibrated estimate that the comment is toxic. It is not a certainty.</li>
+    <li><strong>Threshold</strong> is the fixed cut-off at which the model calls something toxic. It differs by model.</li>
+    <li><strong>Not analysed</strong> means the model did not score the text (for example, empty, too long, or an unsupported script). It does not mean the text is safe.</li>
+    <li><strong>Human review</strong> flags cases where the model itself recommends that a person checks.</li>
+  </ul>
+</section>
+
+<section class="block prose">
+  <h2>Limitations</h2>
+  <ul>
+    <li>Scores come from one corpus. On other data the project's own notes report heavy over-flagging, with external false-positive rates of 54–68% on Banglish sets.</li>
+    <li>Troll-based and Loathe-based are the weakest categories.</li>
+    <li>Mixed-script and English-only behaviour in Model C is only lightly checked, and Model A scores other scripts without refusing them.</li>
+    <li>Model B reads long text in overlapping windows, which differs from how it was benchmarked.</li>
+    <li>Labels and spelling variants have not been validated by human linguists, and there has been no evaluation on fresh data.</li>
+    <li>Results are advisory only. They must never trigger automatic removal, bans or sanctions.</li>
+  </ul>
+</section>
+
+<section class="block prose" id="licence">
+  <h2>Licence and attribution</h2>
+  <p><strong>Model B</strong> weights are fine-tuned from BanglaBERT (<a href="https://huggingface.co/csebuetnlp/banglabert" rel="noopener">csebuetnlp/banglabert</a>) by Bhattacharjee et al., <em>BanglaBERT: Language Model Pretraining and Benchmarks for Low-Resource Language Understanding Evaluation in Bangla</em>, Findings of NAACL 2022. They are shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a>: <strong>non-commercial, academic use only</strong>, with attribution and ShareAlike. The ToxiScan project fine-tuned the encoder and added output layers; no endorsement by the original authors is implied. Full notice: <code>toxiscan_inference/LICENSE_NOTICES.md</code> in the repository.</p>
+  <p>Models A and C use no third-party neural weights. No licence has been chosen for the ToxiScan source code, and this website grants none.</p>
+</section>
+{% endblock %}

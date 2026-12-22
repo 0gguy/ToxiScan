@@ -1,0 +1,72 @@
+<section id="result" class="result result--{{ result.state }}" tabindex="-1" aria-labelledby="result-heading">
+  <header class="result__head">
+    <p class="eyebrow">{{ result.model_name }}{% if result.candidate %} · {{ result.candidate }}{% endif %}{% if result.script_detected %} · detected script: {{ result.script_detected }}{% endif %}</p>
+    <h2 id="result-heading">{{ result.headline }}</h2>
+    {% if result.reason %}<p>{{ result.reason }}</p>{% endif %}
+  </header>
+
+  {% if script_note %}<p class="note note--caution"><strong>Script note.</strong> {{ script_note.message }}</p>{% endif %}
+
+  {% if result.human_review.recommended %}
+  <div class="review" role="note">
+    <strong>Human review recommended.</strong>
+    {% if result.human_review.reasons %}<ul>{% for r in result.human_review.reasons %}<li>{{ r }}</li>{% endfor %}</ul>{% endif %}
+  </div>
+  {% elif result.human_review %}
+  <p class="muted small">The model did not raise a review flag. This is still an automated estimate.</p>
+  {% endif %}
+
+  {% if result.model_warnings %}
+  <div class="warnings" role="note">
+    <strong>Model warnings</strong>
+    <ul>{% for w in result.model_warnings %}<li>{{ w }}</li>{% endfor %}</ul>
+  </div>
+  {% endif %}
+
+  {% if result.binary %}
+  <div class="panel">
+    <h3>Overall</h3>
+    <div class="meter" role="img" aria-label="Calibrated probability of toxic {{ result.binary.probability_text }}{% if result.binary.threshold_text %}, decision threshold {{ result.binary.threshold_text }}{% endif %}">
+      <div class="meter__fill" style="width: {{ result.binary.p_pct }}%"></div>
+      {% if result.binary.t_pct %}<div class="meter__mark" style="left: {{ result.binary.t_pct }}%"></div>{% endif %}
+    </div>
+    <p class="meter__caption">Calibrated probability of toxic: <strong>{{ result.binary.probability_text }}</strong>{% if result.binary.threshold_text %} · the model calls it toxic at or above <strong>{{ result.binary.threshold_text }}</strong>{% endif %}</p>
+    {% if result.disagreement %}<p class="note note--caution">The overall result and the category results disagree. The model recommends human review in such cases.</p>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if result.categories %}
+  <div class="panel">
+    <h3>Categories</h3>
+    <p class="muted small">Each category has its own probability and threshold. They are separate outputs and need not add up to 1.</p>
+    <ul class="cats">
+      {% for c in result.categories %}
+      <li class="cat{% if c.flagged %} is-flagged{% endif %}">
+        <span class="cat__name">{{ c.name }}</span>
+        <span class="cat__badge">{% if c.flagged %}Detected{% else %}Not detected{% endif %}</span>
+        <div class="meter meter--thin" role="img" aria-label="{{ c.name }}: probability {{ c.probability_text }}, threshold {{ c.threshold_text }}">
+          <div class="meter__fill" style="width: {{ c.p_pct }}%"></div><div class="meter__mark" style="left: {{ c.t_pct }}%"></div>
+        </div>
+        <span class="cat__num">{{ c.probability_text }} <span class="muted">/ threshold {{ c.threshold_text }}</span></span>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if result.normalisation %}
+  <details class="panel">
+    <summary>Spelling-normalised check (informational only)</summary>
+    <p class="small">The model also scored a spelling-normalised copy of the text. This never replaces the result above.</p>
+    <ul class="small">
+      {% if result.normalisation.text %}<li>Normalised text: <q>{{ result.normalisation.text }}</q></li>{% endif %}
+      <li>Changes made: {{ result.normalisation.n_changes }}</li>
+      {% if result.normalisation.predicted %}<li>Prediction on the normalised text: {{ result.normalisation.predicted }}{% if result.normalisation.probability_text %} (probability {{ result.normalisation.probability_text }}){% endif %}</li>{% endif %}
+      <li>Would change the decision: {{ result.normalisation.decision_change_flag|yesno:"yes,no" }}</li>
+    </ul>
+  </details>
+  {% endif %}
+
+  <p class="result__foot"><strong>Advisory only.</strong> A human moderator decides. This is a calibrated estimate from a research prototype, not certainty, and must not trigger automatic removal or sanctions.</p>
+  <p><a class="button button--ghost" href="{% url 'analyzer:analyze' %}">Analyse another text</a></p>
+</section>
