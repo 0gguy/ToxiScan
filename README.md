@@ -4,7 +4,7 @@
 Development), East Delta University, Bangladesh. It detects toxic comments written in **Banglish** (Bangla in Latin letters) and
 **Bangla** (Bengali script), and predicts nine toxicity categories.
 
-Repository: https://github.com/ashrafulomi36-prog/Toxiscan
+Repository: https://github.com/0gguy/ToxiScan
 
 > **Status:** ML research complete and frozen; portable inference package verified. **The Django web application is not yet built.**
 > Outputs are advisory: a human moderator must make every moderation decision.
