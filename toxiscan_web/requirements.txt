@@ -1,0 +1,9 @@
+# ToxiScan web application (new, application-only dependencies).
+#
+# 1) The frozen inference package's own pinned requirements (unchanged, read from the existing repository file).
+#    If you only use Models A and C you may skip the PyTorch block inside it - see ../toxiscan_inference/INTEGRATION_GUIDE.md.
+-r ../toxiscan_inference/requirements-inference.txt
+
+# 2) The only new dependency: Django (LTS line). Python 3.13 support is declared by Django 5.2;
+#    it has NOT been verified together with the pinned inference stack on your machine yet.
+Django>=5.2,<5.3

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}ToxiScan · Toxicity detection for Banglish and Bangla{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">Research prototype</p>
+  <h1>Toxicity detection for Banglish and Bangla text</h1>
+  <p class="lede">ToxiScan estimates whether a single comment is toxic and which of nine toxicity categories it falls into, using three models built in a university research project.</p>
+  <p><a class="button" href="{% url 'analyzer:analyze' %}">Start analysis</a></p>
+</section>
+
+<section class="block">
+  <h2>Supported text</h2>
+  <ul class="plain">
+    <li><strong>Banglish</strong>: Bangla written in Latin letters.</li>
+    <li><strong>Bangla</strong>: native Bangla script.</li>
+    <li><strong>Mixed script</strong>: only Model C scores it, with a warning, and the evidence behind it is small.</li>
+  </ul>
+  <p class="muted">One comment at a time, up to 2,000 characters. Longer text is never cut short; it is simply not analysed.</p>
+</section>
+
+<section class="block">
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li><span>1</span><div><strong>Paste a comment.</strong> Enter text in Banglish, Bangla, or both.</div></li>
+    <li><span>2</span><div><strong>Choose a model.</strong> You pick Model A, B or C yourself. There is no automatic routing.</div></li>
+    <li><span>3</span><div><strong>Read the estimate.</strong> You see the model's own prediction, calibrated probabilities, its thresholds and any warnings.</div></li>
+  </ol>
+</section>
+
+<section class="block">
+  <h2>The three models</h2>
+  <div class="grid3">
+    {% for m in models %}
+    <article class="card">
+      <p class="eyebrow">{{ m.name }}</p>
+      <h3>{{ m.kind }}</h3>
+      <p class="small"><strong>Input:</strong> {{ m.input }}</p>
+      <p class="small">{{ m.blurb }}</p>
+    </article>
+    {% endfor %}
+  </div>
+  <p><a href="{% url 'analyzer:about' %}">More about the models and their limits</a></p>
+</section>
+
+<section class="notice">
+  <p><strong>Research disclaimer.</strong> Results are estimates from a research prototype, not verdicts. On data from other sources the models flag far too much as toxic, so never use a result to remove content or sanction anyone automatically.</p>
+</section>
+{% endblock %}

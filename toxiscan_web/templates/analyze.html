@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Analyse text · ToxiScan{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Analyse text</h1>
+  <p class="lede">Paste one comment, choose a model, and submit.</p>
+</section>
+
+<form method="post" action="{% url 'analyzer:analyze' %}#result" id="analyze-form" class="analyze" data-max="{{ max_chars }}" novalidate>
+  {% csrf_token %}
+  <div class="field{% if form.text.errors %} has-error{% endif %}">
+    <label for="id_text">Text to analyse</label>
+    <textarea id="id_text" name="text" rows="7" spellcheck="false" aria-describedby="text-count{% if form.text.errors %} text-error{% endif %}"{% if form.text.errors %} aria-invalid="true"{% endif %}>
+{{ form.text.value|default_if_none:"" }}</textarea>
+    <div class="field__meta">
+      <span id="text-count" aria-live="polite">0 / {{ max_chars }}</span>
+    </div>
+    {% for e in form.text.errors %}<p class="error" id="text-error" role="alert">{{ e }}</p>{% endfor %}
+    <p id="script-hint" class="note" role="status" hidden></p>
+  </div>
+
+  <fieldset class="field models{% if form.model.errors %} has-error{% endif %}">
+    <legend>Model</legend>
+    <div class="models__grid">
+      {% for m in model_options %}
+      <label class="model{% if not m.enabled %} is-off{% endif %}">
+        <input type="radio" name="model" value="{{ m.id }}"{% if m.checked %} checked{% endif %}{% if not m.enabled %} disabled{% endif %}>
+        <span class="model__body">
+          <span class="model__name">{{ m.name }} <span class="muted">· {{ m.kind }}</span></span>
+          <span class="model__input">{{ m.input }}{% if not m.enabled %} (switched off){% endif %}</span>
+        </span>
+      </label>
+      {% endfor %}
+    </div>
+    {% for e in form.model.errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+  </fieldset>
+
+  <div class="actions">
+    <button type="submit" class="button" id="submit-btn">Analyse</button>
+    <div id="busy" class="busy" role="status" hidden><span class="spinner" aria-hidden="true"></span><span>Analysing… the first run of a model can take a few seconds while it loads.</span></div>
+  </div>
+</form>
+
+{% if result %}{% include "_result.html" %}{% endif %}
+
+<section class="history" id="history" hidden>
+  <h2>This session</h2>
+  <p class="muted small">Kept only in this browser tab and cleared when you close it. It stores the model, outcome and probability, never the text.</p>
+  <ul id="history-list" class="plain"></ul>
+  <button type="button" class="button button--ghost" id="history-clear">Clear history</button>
+</section>
+{% if history_payload %}{{ history_payload|json_script:"history-data" }}{% endif %}
+{% endblock %}
+{% block scripts %}{% load static %}<script src="{% static 'js/analyze.js' %}" defer></script>{% endblock %}

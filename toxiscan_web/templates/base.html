@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ToxiScan{% endblock %}</title>
+  <meta name="description" content="ToxiScan: a research prototype for detecting toxicity in Banglish, Bangla and mixed-script text.">
+  <link rel="stylesheet" href="{% static 'css/toxiscan.css' %}">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="{% url 'analyzer:home' %}"><span class="brand__name">ToxiScan</span><span class="brand__tag">Research prototype</span></a>
+      <nav aria-label="Main">
+        <a href="{% url 'analyzer:home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'analyzer:analyze' %}"{% if request.resolver_match.url_name == 'analyze' %} aria-current="page"{% endif %}>Analyse</a>
+        <a href="{% url 'analyzer:about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p><strong>Advisory only.</strong> ToxiScan is a research prototype from a CSE 466 academic project. Its output is an automated estimate; a human moderator must decide any action.</p>
+      <p>Model B is derived from BanglaBERT (CC BY-NC-SA 4.0): non-commercial academic use only. <a href="{% url 'analyzer:about' %}#licence">Licence and attribution</a></p>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
