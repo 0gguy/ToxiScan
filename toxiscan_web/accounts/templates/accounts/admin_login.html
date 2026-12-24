@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Administrator sign-in · ToxiScan{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Administrator sign-in</h1>
+  <p class="lede">For staff accounts only. After signing in you will be asked for a second code. People who use ToxiScan to analyse text sign in with Google instead.</p>
+</section>
+
+<form method="post" class="card narrow" autocomplete="off">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if lock_error %}<p class="error" role="alert">{{ lock_error }}</p>{% endif %}
+  {% if form.non_field_errors %}{% for e in form.non_field_errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}{% endif %}
+  <div class="field">
+    <label for="{{ form.username.id_for_label }}">Username</label>
+    {{ form.username }}
+  </div>
+  <div class="field">
+    <label for="{{ form.password.id_for_label }}">Password</label>
+    {{ form.password }}
+  </div>
+  <button type="submit" class="button">Continue</button>
+</form>
+{% endblock %}

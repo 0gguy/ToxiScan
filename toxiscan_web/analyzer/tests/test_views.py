@@ -1,6 +1,6 @@
 from unittest import mock
 
-from django.test import Client, SimpleTestCase, override_settings
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from analyzer.services import inference
@@ -10,7 +10,11 @@ URL = reverse("analyzer:analyze")
 TEXT = "ajke ar kono kaj nai"
 
 
-class PageTests(SimpleTestCase):
+class PageTests(TestCase):
+    def setUp(self):
+        self.user = F.make_user()
+        self.client.force_login(self.user)
+
     def test_home(self):
         r = self.client.get(reverse("analyzer:home"))
         self.assertContains(r, "ToxiScan")
@@ -50,6 +54,7 @@ class PageTests(SimpleTestCase):
 
     def test_unexpected_failure_shows_no_stack_trace(self):
         c = Client(raise_request_exception=False)
+        c.force_login(self.user)
         with mock.patch.object(inference, "analyse", return_value=F.scored("A")), \
                 mock.patch("analyzer.views.presenters.build_result", side_effect=[RuntimeError("secret detail"), {"state": "not_analysed", "status": "error", "binary": None, "headline": "Not analysed", "reason": "x", "model_name": "Model A", "scored": False, "categories": [], "model_warnings": [], "advisory": [], "human_review": None, "disagreement": False, "normalisation": None, "candidate": None, "script_detected": None, "model_id": "A", "flagged_categories": []}]):
             with self.assertLogs("toxiscan_web.views", "ERROR"):
@@ -59,10 +64,15 @@ class PageTests(SimpleTestCase):
 
     def test_csrf_is_enforced(self):
         c = Client(enforce_csrf_checks=True)
+        c.force_login(self.user)
         self.assertEqual(c.post(URL, {"text": TEXT, "model": "A"}).status_code, 403)
 
 
-class ValidationTests(SimpleTestCase):
+class ValidationTests(TestCase):
+    def setUp(self):
+        self.user = F.make_user()
+        self.client.force_login(self.user)
+
     def post(self, **data):
         with mock.patch.object(inference, "analyse", return_value=F.scored("A")) as m:
             r = self.client.post(URL, data)
@@ -115,7 +125,11 @@ class ValidationTests(SimpleTestCase):
         self.assertContains(r, TEXT)
 
 
-class ModelSelectionTests(SimpleTestCase):
+class ModelSelectionTests(TestCase):
+    def setUp(self):
+        self.user = F.make_user()
+        self.client.force_login(self.user)
+
     def test_each_model_is_called_with_the_selected_id_and_shown(self):
         for m in ("A", "B", "C"):
             with self.subTest(model=m), mock.patch.object(inference, "analyse", return_value=F.scored(m)) as a:
@@ -125,7 +139,11 @@ class ModelSelectionTests(SimpleTestCase):
                 self.assertContains(r, F.CANDIDATE[m])
 
 
-class ResultDisplayTests(SimpleTestCase):
+class ResultDisplayTests(TestCase):
+    def setUp(self):
+        self.user = F.make_user()
+        self.client.force_login(self.user)
+
     def show(self, result, model="A", text=TEXT):
         with mock.patch.object(inference, "analyse", return_value=result):
             return self.client.post(URL, {"text": text, "model": model})

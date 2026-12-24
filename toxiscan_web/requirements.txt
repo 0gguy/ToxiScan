@@ -1,9 +1,19 @@
-# ToxiScan web application (new, application-only dependencies).
+# ToxiScan web application: application-only dependencies (pinned to the versions it was built and tested with).
 #
 # 1) The frozen inference package's own pinned requirements (unchanged, read from the existing repository file).
 #    If you only use Models A and C you may skip the PyTorch block inside it - see ../toxiscan_inference/INTEGRATION_GUIDE.md.
 -r ../toxiscan_inference/requirements-inference.txt
 
-# 2) The only new dependency: Django (LTS line). Python 3.13 support is declared by Django 5.2;
-#    it has NOT been verified together with the pinned inference stack on your machine yet.
+# 2) Django (LTS line). Tested with Python 3.13.1 together with the pinned inference stack.
 Django>=5.2,<5.3
+
+# 3) Sign-in with Google (OAuth) for normal users.
+django-allauth[socialaccount]==65.23.3
+
+# 4) PostgreSQL driver for Supabase (the "binary" extra needs no compiler).
+psycopg[binary]==3.3.11
+
+# 5) Serves the collected static files when TOXISCAN_DEBUG=0.
+whitenoise==6.12.0
+
+# Chart.js (the Data Story charts) is NOT installed with pip: a verified copy ships in static/vendor/chartjs/.

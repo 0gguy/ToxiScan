@@ -1,3 +1,9 @@
+> **Historical document. Current authoritative documentation: [`README_WEB.md`](README_WEB.md) (what the application does, how to run and test it), [`MANUAL_SETUP.md`](MANUAL_SETUP.md) (setup that needs your credentials) and [`DEPLOYMENT_CHECKLIST.md`](DEPLOYMENT_CHECKLIST.md).**
+>
+> **Superseded in part (2026-12-24).** This guide was written for the first, database-free version of the site (single text, no accounts, ZIP hand-over).
+> The application now has accounts, a database, batches, history, a Data Story and a Model Card: see `README_WEB.md` and `MANUAL_SETUP.md`.
+> The Git steps and the "which file to edit" ideas below still apply, but statements such as "no database" and "browser-tab-only history" are out of date.
+
 # Handover guide: what you built and how to change it
 
 ## Your files vs the research files

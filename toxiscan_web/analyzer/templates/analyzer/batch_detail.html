@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Batch {{ job.pk }} · ToxiScan{% endblock %}
+{% block main_class %} wrap--wide{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'analyzer:batch_list' %}">&larr; All batches</a></p>
+<section class="page-head">
+  <h1>Batch {{ job.pk }}: {{ job.filename }}</h1>
+  <p class="lede">Model {{ job.model_id }} · uploaded {{ job.created_at|date:"Y-m-d H:i" }} UTC · <span class="badge badge--{{ job.status }}">{{ job.get_status_display }}</span></p>
+  {% if job.status == "completed" %}<p><a class="button" href="{% url 'analyzer:batch_download' job.pk %}">Download results (CSV)</a></p>{% endif %}
+</section>
+
+{% if job.status == "failed" %}
+<p class="note note--caution" role="alert"><strong>This batch could not be analysed.</strong> {{ job.failure_reason }} Nothing was stored for its texts.</p>
+{% endif %}
+
+<section class="grid4">
+  <div class="card stat"><p class="stat__n">{{ job.total_rows }}</p><p class="muted small">rows in the file</p></div>
+  <div class="card stat"><p class="stat__n">{{ job.scored_rows }}</p><p class="muted small">scored by the model</p></div>
+  <div class="card stat"><p class="stat__n">{{ job.unscored_rows }}</p><p class="muted small">not analysed by the model</p></div>
+  <div class="card stat"><p class="stat__n">{{ job.invalid_rows }}</p><p class="muted small">invalid rows</p></div>
+</section>
+<p class="muted small">&ldquo;Not analysed&rdquo; means the model declined the text (for example, an unsupported script). It does not mean the text is safe.</p>
+
+{% if job.issues %}
+<section class="block">
+  <h2>Invalid rows ({{ job.invalid_rows }})</h2>
+  <p class="small">These rows were not sent to a model. They are listed here and included in the download with the reason.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Row</th><th scope="col">id</th><th scope="col">Text (start)</th><th scope="col">Why it is invalid</th></tr></thead>
+    <tbody>{% for i in job.issues %}<tr><td>{{ i.row }}</td><td>{{ i.ref|default:"–" }}</td><td class="cell-text">{{ i.text|truncatechars:80 }}</td><td>{{ i.reason }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+
+{% if page.object_list %}
+<section class="block">
+  <h2>Analysed rows</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Row</th><th scope="col">id</th><th scope="col">Text</th><th scope="col">Language</th><th scope="col">Outcome</th><th scope="col">Probability</th><th scope="col">Categories detected</th><th scope="col"><span class="sr">Details</span></th></tr></thead>
+    <tbody>{% for p in page %}<tr>
+      <td>{{ p.row_number }}</td><td>{{ p.row_ref|default:"–" }}</td><td class="cell-text">{{ p.input_text|truncatechars:80 }}</td><td>{{ p.get_language_display }}</td>
+      <td><span class="badge badge--{{ p.outcome }}">{{ p.get_outcome_display }}</span></td><td>{% if p.probability is not None %}{{ p.probability|floatformat:3 }}{% else %}–{% endif %}</td>
+      <td>{% for name in p.flagged_categories %}<span class="tag">{{ name }}</span> {% empty %}<span class="muted">{% if p.scored %}none{% else %}–{% endif %}</span>{% endfor %}</td>
+      <td><a href="{% url 'analyzer:history_detail' p.pk %}">Open<span class="sr"> row {{ p.row_number }}</span></a></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% include "analyzer/_pagination.html" with querystring="" %}
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,24 @@
+<figure class="chart" id="chart-{{ chart.slug }}" data-slug="{{ chart.slug }}">
+  <figcaption>
+    <h3>{{ chart.title }}</h3>
+    {% if chart.available %}
+    <p class="chart__text">{{ chart.text }}</p>
+    {% if chart.interactive %}<p class="chart__hint small"><strong>Interactive.</strong> {{ chart.interactive }}</p>{% endif %}
+    {% else %}
+    <p class="note note--caution" role="status"><strong>Chart not available.</strong> {{ chart.reason }} Nothing has been substituted for the missing evidence.</p>
+    {% endif %}
+  </figcaption>
+  {% if chart.available %}
+  <div class="chart__controls" data-controls></div>
+  <div class="chart__canvas"><canvas data-chart-url="{% url 'insights:chart_data' chart.slug %}" data-chart-kind="story" role="img" aria-label="{{ chart.title }}"></canvas></div>
+  <p class="chart__source small muted"><strong>Source:</strong> {{ chart.source }}</p>
+  {% if chart.caveat %}<p class="chart__caveat small"><strong>Read with care:</strong> {{ chart.caveat }}</p>{% endif %}
+  <details class="chart__table">
+    <summary>Show the data as a table</summary>
+    <div class="table-wrap"><table data-table>
+      <thead><tr>{% for h in chart.table.headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for row in chart.table.rows %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  {% endif %}
+</figure>

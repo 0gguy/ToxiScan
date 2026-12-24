@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Analysis {{ prediction.pk }} · ToxiScan{% endblock %}
+{% block content %}
+<p class="small"><a href="{% url 'analyzer:history' %}">&larr; Back to history</a></p>
+<section class="page-head">
+  <h1>Saved analysis</h1>
+  <p class="lede">Analysed {{ prediction.created_at|date:"Y-m-d H:i" }} UTC with Model {{ prediction.model_id }}{% if prediction.batch_id %}, as row {{ prediction.row_number }} of <a href="{% url 'analyzer:batch_detail' prediction.batch_id %}">batch {{ prediction.batch_id }}</a>{% endif %}.</p>
+</section>
+
+<section class="card">
+  <h2>Text analysed</h2>
+  <blockquote class="quote" lang="">{{ prediction.input_text }}</blockquote>
+  <dl class="facts">
+    <dt>Model</dt><dd>Model {{ prediction.model_id }}{% if prediction.model_version %} · {{ prediction.model_version.candidate }} ({{ prediction.model_version.model_version }}, manifest {{ prediction.model_version.manifest_sha256|slice:":8" }}){% endif %}</dd>
+    <dt>Language / script</dt><dd>{{ prediction.get_language_display }}</dd>
+    <dt>Characters</dt><dd>{{ prediction.input_text|length }}</dd>
+    {% if prediction.processing_ms is not None %}<dt>Processing time</dt><dd>{{ prediction.processing_ms }} ms</dd>{% endif %}
+  </dl>
+</section>
+
+{% include "_result.html" %}
+{% endblock %}

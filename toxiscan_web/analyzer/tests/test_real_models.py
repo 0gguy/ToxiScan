@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 from django.conf import settings
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
 from django.urls import reverse
 
 from analyzer.services import inference
@@ -60,8 +60,12 @@ class RealModelTests(SimpleTestCase):
 
 
 @unittest.skipUnless(RUN, "set TOXISCAN_RUN_INTEGRATION=1 to run real-model checks")
-class RealViewRoundTripTests(SimpleTestCase):
-    """Through the real web view: what the page shows must equal what the model returned."""
+class RealViewRoundTripTests(TestCase):
+    """Through the real web view (signed in): what the page shows must equal what the model returned."""
+
+    def setUp(self):
+        from . import factories
+        self.client.force_login(factories.make_user())
 
     def _round_trip(self, model_id, text):
         direct = inference.analyse(text, model_id)

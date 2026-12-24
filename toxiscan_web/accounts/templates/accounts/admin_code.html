@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Access code · ToxiScan{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Access code</h1>
+  <p class="lede">Enter the administrator access code to open the staff area. It stays valid for a limited time.</p>
+</section>
+
+<form method="post" class="card narrow" autocomplete="off">
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <div class="field">
+    <label for="{{ form.code.id_for_label }}">Access code</label>
+    {{ form.code }}
+    {% for e in form.code.errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+  </div>
+  <button type="submit" class="button">Open staff area</button>
+</form>
+{% endblock %}

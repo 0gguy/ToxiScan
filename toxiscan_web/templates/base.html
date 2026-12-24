@@ -9,17 +9,39 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  {% with page=request.resolver_match.url_name %}
   <header class="site-header">
-    <div class="wrap site-header__inner">
+    <div class="wrap wrap--wide site-header__inner">
       <a class="brand" href="{% url 'analyzer:home' %}"><span class="brand__name">ToxiScan</span><span class="brand__tag">Research prototype</span></a>
       <nav aria-label="Main">
-        <a href="{% url 'analyzer:home' %}"{% if request.resolver_match.url_name == 'home' %} aria-current="page"{% endif %}>Home</a>
-        <a href="{% url 'analyzer:analyze' %}"{% if request.resolver_match.url_name == 'analyze' %} aria-current="page"{% endif %}>Analyse</a>
-        <a href="{% url 'analyzer:about' %}"{% if request.resolver_match.url_name == 'about' %} aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'analyzer:home' %}"{% if page == 'home' %} aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'analyzer:analyze' %}"{% if page == 'analyze' %} aria-current="page"{% endif %}>Analyse</a>
+        {% if user.is_authenticated %}
+        <a href="{% url 'analyzer:batch_new' %}"{% if page == 'batch_new' or page == 'batch_list' or page == 'batch_detail' %} aria-current="page"{% endif %}>Batch</a>
+        <a href="{% url 'analyzer:history' %}"{% if page == 'history' or page == 'history_detail' %} aria-current="page"{% endif %}>History</a>
+        {% endif %}
+        <a href="{% url 'insights:story' %}"{% if page == 'story' %} aria-current="page"{% endif %}>Data Story</a>
+        <a href="{% url 'insights:model_card' %}"{% if page == 'model_card' %} aria-current="page"{% endif %}>Model Card</a>
+        <a href="{% url 'analyzer:about' %}"{% if page == 'about' %} aria-current="page"{% endif %}>About</a>
       </nav>
+      <div class="account">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}">{{ user.email|default:user.get_username }}</a>
+          {% if user.is_staff %}<a href="{% url 'staff:dashboard' %}">Staff</a>{% endif %}
+          <form method="post" action="{% url 'accounts:logout' %}" class="inline">{% csrf_token %}<button type="submit" class="linklike">Sign out</button></form>
+        {% else %}
+          <a class="button button--small" href="{% url 'accounts:login' %}">Sign in</a>
+        {% endif %}
+      </div>
     </div>
   </header>
-  <main id="main" class="wrap">{% block content %}{% endblock %}</main>
+  {% endwith %}
+  {% if messages %}
+  <div class="wrap wrap--wide messages">
+    {% for message in messages %}<p class="msg msg--{{ message.level_tag }}" role="status">{{ message }}</p>{% endfor %}
+  </div>
+  {% endif %}
+  <main id="main" class="wrap{% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
   <footer class="site-footer">
     <div class="wrap">
       <p><strong>Advisory only.</strong> ToxiScan is a research prototype from a CSE 466 academic project. Its output is an automated estimate; a human moderator must decide any action.</p>

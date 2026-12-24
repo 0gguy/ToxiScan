@@ -4,7 +4,12 @@
 {% block content %}
 <section class="page-head">
   <h1>Analyse text</h1>
-  <p class="lede">Paste one comment, choose a model, and submit.</p>
+  {% if is_guest %}
+  <p class="lede">Paste one comment, choose a model, and submit. You do not need an account. <a href="{% url 'accounts:login' %}">Sign in with Google</a> to save results to a personal history and to analyse CSV files in batches.</p>
+  <p class="note" role="note">You are using ToxiScan as a guest. Your text and results are shown here only and are not stored.</p>
+  {% else %}
+  <p class="lede">Paste one comment, choose a model, and submit. The result is saved to your <a href="{% url 'analyzer:history' %}">history</a>. Have many comments? <a href="{% url 'analyzer:batch_new' %}">Upload a CSV</a>.</p>
+  {% endif %}
 </section>
 
 <form method="post" action="{% url 'analyzer:analyze' %}#result" id="analyze-form" class="analyze" data-max="{{ max_chars }}" novalidate>
@@ -42,7 +47,13 @@
   </div>
 </form>
 
-{% if result %}{% include "_result.html" %}{% endif %}
+{% if result %}
+{% if is_guest %}<p class="note" role="status">Not saved. <a href="{% url 'accounts:login' %}">Sign in</a> to keep a history of your analyses.</p>
+{% elif saved %}<p class="note" role="status">Saved to your <a href="{% url 'analyzer:history_detail' saved.pk %}">history</a>.</p>
+{% elif save_failed %}<p class="note note--caution" role="alert">The result is shown below, but it could not be saved to your history.</p>
+{% else %}<p class="note note--caution" role="status">Nothing was saved, because no model could analyse this text.</p>{% endif %}
+{% include "_result.html" %}
+{% endif %}
 
 <section class="history" id="history" hidden>
   <h2>This session</h2>

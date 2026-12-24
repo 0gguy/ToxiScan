@@ -6,8 +6,15 @@ Development), East Delta University, Bangladesh. It detects toxic comments writt
 
 Repository: https://github.com/0gguy/ToxiScan
 
-> **Status:** ML research complete and frozen; portable inference package verified. **The Django web application is not yet built.**
+> **Status:** the ML research is complete and frozen, and the portable inference package is verified. The **Django web application
+> (`toxiscan_web/`) is implemented and tested locally but not yet committed to this repository, not deployed, and not production-ready.**
+> Local administrator setup is done and tested, and a Supabase connection with the migrations was confirmed earlier (owner-reported). A complete Google sign-in and callback has **not** been verified yet (the login page and button work).
 > Outputs are advisory: a human moderator must make every moderation decision.
+
+The project has two parts that are documented separately:
+* **Research and ML pipeline** (frozen): `research/`, `docs/`, `toxiscan_inference/`. This README and `docs/` describe it.
+* **Django web application** (built on top of the frozen models): `toxiscan_web/`. Start with
+  [`toxiscan_web/README_WEB.md`](toxiscan_web/README_WEB.md); the steps only you can do are in [`toxiscan_web/MANUAL_SETUP.md`](toxiscan_web/MANUAL_SETUP.md).
 
 ## 1. Research objective
 To compare a Banglish specialist, a Bangla specialist and one unified model on the same held-out comment pairs, and to measure how
@@ -15,12 +22,15 @@ synthetic spelling variation (spelling variants and typing noise) changes their 
 
 ## 2. Architecture
 ```
-comment text ──► Django application (to be built) ──► toxiscan_handover.ToxiScanService(model_id = "A" | "B" | "C")
+comment text ──► Django application (toxiscan_web/) ──► toxiscan_handover.ToxiScanService(model_id = "A" | "B" | "C")
                                                          │  frozen runtimes (input checks, features, calibration, thresholds)
                                                          ▼
                       JSON result: status · binary decision + probability · 9 categories · warnings · human-review recommendation
+                                                         │
+                  guests: result shown only  ·  signed-in users: result also saved to their own history (PostgreSQL)
 ```
-The caller always chooses the model explicitly. There is no automatic script router.
+The caller always chooses the model explicitly. There is no automatic script router. The web application never changes the models,
+thresholds or calibration; it calls the frozen package only through `ToxiScanService`.
 
 ## 3. The three selected models
 | ID | Candidate | Input script | Method | Size |
@@ -57,11 +67,12 @@ CLAUDE.md, AGENTS.md, GEMINI.md,    AI coding-assistant instructions (all point 
 .github/copilot-instructions.md
 ai_context/                         AI developer context system (01–11 + research_metrics.json)
 toxiscan_inference/                 frozen models + ToxiScanService adapter (do not modify)
+toxiscan_web/                       Django web application: apps accounts, analyzer, insights; config/, templates/, static/
 docs/                               consolidated research documentation and model cards
 research/                           selected research code, sanitised notebooks, aggregate results, reports
 DEVELOPMENT_ROADMAP.md, PROGRESS.md, DECISIONS.md, CHANGELOG.md
 ```
-The Django project (`manage.py`, apps, templates, static files) will be added alongside these folders without changing `toxiscan_inference/`.
+The Django project lives in `toxiscan_web/` (`manage.py`, the apps `accounts`, `analyzer` and `insights`, templates and static files) and does not change `toxiscan_inference/`.
 
 ## 6. Getting started
 ### Requirements
@@ -70,17 +81,22 @@ The Django project (`manage.py`, apps, templates, static files) will be added al
 
 ### Clone
 ```bash
-git clone https://github.com/ashrafulomi36-prog/Toxiscan.git
-cd Toxiscan
+git clone https://github.com/0gguy/ToxiScan.git
+cd ToxiScan
 ```
+**Model B weights:** they are stored with Git LFS. When last checked, the Git LFS object was **not available** on `https://github.com/0gguy/ToxiScan`
+(the download returned 404), and this has not been re-checked since. The earlier release repository `https://github.com/ashrafulomi36-prog/Toxiscan`
+holds them. Without the weights, Models A and C work and Model B stays off (see "Install" and `TOXISCAN_MODELS` in the web application setup).
 To skip Model B's download, see [`ONBOARDING.md`](ONBOARDING.md) (`GIT_LFS_SKIP_SMUDGE=1`, later `git lfs pull`).
 
-### Install
+### Install (inference package only)
 ```bash
 python -m venv .venv
 .venv\Scripts\activate          # Windows; macOS/Linux: source .venv/bin/activate
 pip install -r toxiscan_inference/requirements-inference.txt
 ```
+For the web application, install `toxiscan_web/requirements.txt` instead (it includes the inference requirements); see
+[`toxiscan_web/README_WEB.md`](toxiscan_web/README_WEB.md).
 
 ### Smoke test (invented strings only; not an evaluation)
 ```bash
@@ -102,9 +118,20 @@ else:
 Full interface: [`toxiscan_inference/API_CONTRACT.md`](toxiscan_inference/API_CONTRACT.md) and
 [`INTEGRATION_GUIDE.md`](toxiscan_inference/INTEGRATION_GUIDE.md).
 
-## 7. Django developer handover
-Start with [`ONBOARDING.md`](ONBOARDING.md). Then read [`ai_context/06_APPLICATION_REQUIREMENTS.md`](ai_context/06_APPLICATION_REQUIREMENTS.md)
-(proposed MVP and UI/UX principles) and [`DEVELOPMENT_ROADMAP.md`](DEVELOPMENT_ROADMAP.md).
+## 7. Web application (Django)
+The application in `toxiscan_web/` offers single-text analysis with an explicit model choice, per-user history, CSV batch analysis, a Data Story
+with charts built from the saved research results, and a Model Card. Who can do what:
+
+| Role | Can | Cannot |
+|---|---|---|
+| **Guest** (not signed in) | Analyse one text with Model A, B or C and see the real result. Read the Data Story and Model Card. | Nothing is saved. No history, saved details, batch analysis or downloads, and no staff or admin pages. |
+| **Signed-in user** (Google) | Everything a guest can. Results are saved under their own account. See and open **only their own** history. Batch analysis and downloads. | Another user's records, or any administrator page. |
+| **Administrator** | A separate staff sign-in plus a server-side access code, then `/staff/` and `/admin/`. Administrators can read stored prediction text and account information. | Becoming an administrator through Google. |
+
+* Setup, commands and tests: [`toxiscan_web/README_WEB.md`](toxiscan_web/README_WEB.md).
+* What needs your credentials (Supabase, Google, administrator account and code): [`toxiscan_web/MANUAL_SETUP.md`](toxiscan_web/MANUAL_SETUP.md).
+* Before any real deployment: [`toxiscan_web/DEPLOYMENT_CHECKLIST.md`](toxiscan_web/DEPLOYMENT_CHECKLIST.md) (unresolved decisions and blockers are listed there).
+* Older material: `ONBOARDING.md` (original teammate setup) and `DEVELOPMENT_ROADMAP.md` (original plan, with its status updated).
 
 ## 8. AI coding assistants
 Assistants should begin at [`ai_context/10_CONTEXT_INDEX.md`](ai_context/10_CONTEXT_INDEX.md). The tool-independent entry point is
@@ -116,7 +143,7 @@ proposal, explicit approval, bounded change, tests and report.
 reproducibility, licensing and the Bangla viva guide. For research code and saved results, see [`research/README.md`](research/README.md).
 
 ## 10. Limitations
-* This is a research prototype, **not production-ready**.
+* This is a research prototype, **not production-ready**. The web application stores submitted text for signed-in users (and administrators can read it); see `toxiscan_web/README_WEB.md`.
 * The Bangla training text is a transliteration of the Banglish comments.
 * Spelling perturbations are synthetic and were not validated by a linguist.
 * The fresh-data evaluation was **not executed**, so real-world generalisation is unvalidated.
@@ -152,7 +179,8 @@ No dataset, annotation workbook or per-comment prediction is included. The ToxiS
 | ML research, model selection, coordinated evaluation | complete |
 | Documentation and portable inference package | complete |
 | Fresh-data evaluation | not executed (owner decision) |
-| Django application | **not started** |
+| Django web application (`toxiscan_web/`) | implemented and tested locally; local administrator setup done; Supabase connection and migrations owner-reported as successful; **a complete Google sign-in is not yet verified; not committed or deployed** |
+| Production deployment | **not decided**; blockers in [`toxiscan_web/DEPLOYMENT_CHECKLIST.md`](toxiscan_web/DEPLOYMENT_CHECKLIST.md) |
 
 See [`PROGRESS.md`](PROGRESS.md).
 

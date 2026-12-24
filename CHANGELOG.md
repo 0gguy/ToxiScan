@@ -2,6 +2,20 @@
 
 No release tag has been created.
 
+## [Unreleased] — Django web application (`toxiscan_web/`), implemented locally on 2026-12-24; **not yet committed or pushed**
+### Added
+* Django 5.2 application with three apps: `accounts` (Google sign-in through django-allauth, profiles and roles, administrator gate with access code and lock-out, `/staff/` dashboard), `analyzer` (single-text analysis, stored predictions, history with filters, CSV batch analysis and downloads) and `insights` (Data Story with vendored Chart.js, Model Card).
+* Guest single-text analysis with Models A, B and C; nothing is stored for guests (D25). History, saved details and batch analysis are limited to the signed-in owner.
+* PostgreSQL (Supabase) configuration through `DATABASE_URL`, with a local SQLite fallback; WhiteNoise for static files; production-hardening settings.
+* Tests (252 in the last default run) that run on local SQLite and never on the real database (D26); opt-in real-model tests.
+* Documentation: `toxiscan_web/README_WEB.md`, `toxiscan_web/MANUAL_SETUP.md`, `toxiscan_web/DEPLOYMENT_CHECKLIST.md`; decisions D17-D28.
+### Changed
+* Model C loading no longer depends on the folder the server is started from (the web application sets the inference package's root explicitly; frozen inference code is unchanged).
+* Documentation brought in line with the implementation: the earlier "Django not started" status is superseded; the canonical repository is `https://github.com/0gguy/ToxiScan` (D27).
+### Not done
+* Local administrator setup (superuser, access code, `/staff/` and `/admin/`) was completed and tested earlier in the project, and a Supabase connection with the migrations was owner-reported as successful (not re-verified in the documentation phase).
+* Still open (`toxiscan_web/DEPLOYMENT_CHECKLIST.md`): a complete Google sign-in and callback (the login page and button work), production administrator provisioning and secrets, the first production migration validation, and any deployment.
+
 ## [Unreleased] — initial ML research release (published to `main` on 2026-12-18; no release tag has been created)
 ### Added
 * `toxiscan_inference/`: a portable inference package with the three frozen models (A = B4cal, B = R9c with weights in Git LFS, C = C3aug),
@@ -30,4 +44,4 @@ An "AI Assistance" acknowledgement was added to `README.md`. Current history (ol
 | `696decac` | docs: acknowledge AI assistance in README |
 | (this commit) | docs: finalize verified release and developer handover |
 
-Earlier commit hashes may remain reachable on GitHub for a while. Django development has not started.
+Earlier commit hashes may remain reachable on GitHub for a while. (At the time of that release, Django development had not started; see the entry above for the later web application.)
