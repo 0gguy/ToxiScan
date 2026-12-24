@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Staff · ToxiScan{% endblock %}
+{% block main_class %} wrap--wide{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Staff area</h1>
+  <p class="lede">Overview of how the application is used. Individual users' texts are available only through the administration site.</p>
+  <p><a class="button button--ghost" href="{% url 'admin:index' %}">Open administration site</a></p>
+</section>
+
+<section class="grid4">
+  <div class="card stat"><p class="stat__n">{{ n_users }}</p><p class="muted small">users</p></div>
+  <div class="card stat"><p class="stat__n">{{ n_admins }}</p><p class="muted small">administrators</p></div>
+  <div class="card stat"><p class="stat__n">{{ n_predictions }}</p><p class="muted small">saved analyses</p></div>
+  <div class="card stat"><p class="stat__n">{{ n_batches }}</p><p class="muted small">batch uploads</p></div>
+</section>
+
+<section class="block">
+  <h2>Analyses per day, last 14 days</h2>
+  <p class="muted small">Counted from the database, by model.</p>
+  <figure class="chart"><div class="chart__canvas"><canvas data-chart-url="{% url 'staff:usage' %}" data-chart-kind="stacked-bar" role="img" aria-label="Analyses per day by model"></canvas></div></figure>
+</section>
+
+<section class="block">
+  <h2>Administrator sign-in attempts</h2>
+  <p class="small">Unsuccessful attempts in the last 24 hours: <strong>{{ failed_gate_24h }}</strong>. Passwords and codes are never stored.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">When</th><th scope="col">Step</th><th scope="col">Account</th><th scope="col">Result</th></tr></thead>
+    <tbody>{% for a in recent_attempts %}<tr><td>{{ a.created_at|date:"Y-m-d H:i" }}</td><td>{{ a.get_kind_display }}</td><td>{{ a.identifier|default:"-" }}</td><td>{% if a.success %}success{% else %}failed{% endif %}</td></tr>
+    {% empty %}<tr><td colspan="4" class="muted">No attempts recorded yet.</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script src="{% static 'js/chartloader.js' %}" defer></script>{% endblock %}

@@ -31,3 +31,13 @@ def unscored(model_id="B", status="unsupported_script"):
         "normalisation_advisory": None, "extras": {"binary_category_disagreement": False, "decision_confidence": None},
         "versions": None, "error": None,
     }
+
+
+def make_user(email="person@example.test", staff=False, role=None, password="not-a-real-password-1"):
+    """A throw-away user for tests (the address is reserved for testing; nothing here is a real credential)."""
+    from django.contrib.auth import get_user_model
+    from accounts.models import Profile
+    user = get_user_model().objects.create_user(username=email, email=email, password=password, is_staff=staff)
+    if role:
+        Profile.objects.filter(user=user).update(role=role)
+    return user

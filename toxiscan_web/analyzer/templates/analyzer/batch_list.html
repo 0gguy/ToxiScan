@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Your batches · ToxiScan{% endblock %}
+{% block main_class %} wrap--wide{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Your batch uploads</h1>
+  <p class="lede">Only you can see these. Open a batch to review its rows or download the results.</p>
+  <p><a class="button" href="{% url 'analyzer:batch_new' %}">Upload a new CSV</a></p>
+</section>
+{% if page.object_list %}
+<div class="table-wrap"><table>
+  <caption class="sr">Your batch uploads</caption>
+  <thead><tr><th scope="col">When (UTC)</th><th scope="col">File</th><th scope="col">Model</th><th scope="col">Status</th><th scope="col">Rows</th><th scope="col">Analysed</th><th scope="col">Invalid</th><th scope="col"><span class="sr">Open</span></th></tr></thead>
+  <tbody>{% for j in page %}<tr>
+    <td>{{ j.created_at|date:"Y-m-d H:i" }}</td><td class="cell-text">{{ j.filename }}</td><td>{{ j.model_id }}</td><td><span class="badge badge--{{ j.status }}">{{ j.get_status_display }}</span></td>
+    <td>{{ j.total_rows }}</td><td>{{ j.scored_rows }} of {{ j.valid_rows }}</td><td>{{ j.invalid_rows }}</td><td><a href="{% url 'analyzer:batch_detail' j.pk %}">Open<span class="sr"> batch {{ j.pk }}</span></a></td></tr>{% endfor %}</tbody>
+</table></div>
+{% include "analyzer/_pagination.html" %}
+{% else %}
+<div class="empty"><p><strong>You have not uploaded a batch yet.</strong></p><p class="muted">Upload a CSV with a <code>text</code> column to analyse many comments at once.</p></div>
+{% endif %}
+{% endblock %}

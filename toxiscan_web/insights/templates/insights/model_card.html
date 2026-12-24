@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}Model Card · ToxiScan{% endblock %}
+{% block main_class %} wrap--wide{% endblock %}
+{% block content %}
+<section class="page-head">
+  <p class="eyebrow">Model Card</p>
+  <h1>ToxiScan models A, B and C</h1>
+  <p class="lede">What the models are for, what they were trained and tested on, how well they did, and where they should not be used. Numbers come from the project's saved evaluation (run {{ run_id|default:"not available" }}); nothing here is estimated for this page.</p>
+  <nav class="toc small" aria-label="On this page">
+    <a href="#purpose">Purpose</a> · <a href="#models">Models</a> · <a href="#data">Training data</a> · <a href="#metrics">Metrics</a> · <a href="#fresh">Fresh data</a> · <a href="#use">Use</a> · <a href="#limits">Limits</a> · <a href="#bias">Bias and misuse</a> · <a href="#versions">Versions</a>
+  </nav>
+</section>
+
+<section class="block" id="purpose">
+  <h2>Intended purpose</h2>
+  <p>ToxiScan estimates whether a single comment is toxic and which of nine toxicity categories apply (Vulgar-based, Religious-Hostility, Troll-based, Insult-based, Loathe-based, Threat-based, Race-based, Sexual-based, Political-Chaos). The categories are separate outputs, not a softmax: a comment can have none, one or several, and the overall decision is learned separately, so it can disagree with the categories. It is a <strong>research prototype for a university course (CSE 466)</strong> and for demonstration. Results are advisory: a person decides any action.</p>
+</section>
+
+<section class="block" id="models">
+  <h2>The three models</h2>
+  <div class="table-wrap"><table>
+    <caption class="sr">Model descriptions</caption>
+    <thead><tr><th scope="col"></th><th scope="col">Model A</th><th scope="col">Model B</th><th scope="col">Model C</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Candidate</th><td>{{ bundles.A.candidate|default:"B4cal" }}</td><td>{{ bundles.B.candidate|default:"R9c" }}</td><td>{{ bundles.C.candidate|default:"C3aug" }}</td></tr>
+      <tr><th scope="row">Input it is built for</th><td>Banglish (Latin letters)</td><td>Bangla script</td><td>Banglish or Bangla script, one model</td></tr>
+      <tr><th scope="row">Method</th><td>Word and character TF-IDF, calibrated linear SVM</td><td>Fine-tuned BanglaBERT (transformer), recalibrated</td><td>Word and character TF-IDF, logistic regression, trained with synthetic spelling variants</td></tr>
+      <tr><th scope="row">Overall threshold</th><td>{{ bundles.A.binary_threshold|default:"–" }}</td><td>{{ bundles.B.binary_threshold|default:"–" }}</td><td>{{ bundles.C.binary_threshold|default:"–" }}</td></tr>
+      <tr><th scope="row">Category threshold</th><td>{% for t in bundles.A.category_thresholds %}{{ t }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</td><td>{% for t in bundles.B.category_thresholds %}{{ t }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</td><td>{% for t in bundles.C.category_thresholds %}{{ t }}{% if not forloop.last %}, {% endif %}{% empty %}–{% endfor %}</td></tr>
+      <tr><th scope="row">Calibration</th><td>{{ bundles.A.calibration|default:"–" }}</td><td>{{ bundles.B.calibration|default:"–" }}</td><td>{{ bundles.C.calibration|default:"–" }}</td></tr>
+      <tr><th scope="row">Needs</th><td>CPU, light (about 4 MiB)</td><td>PyTorch; about 421 MiB of weights; slower start-up and more memory</td><td>CPU, light (about 20 MiB)</td></tr>
+      <tr><th scope="row">Licence note</th><td>No third-party model weights</td><td><strong>CC BY-NC-SA 4.0, non-commercial use only</strong></td><td>No third-party model weights</td></tr>
+    </tbody>
+  </table></div>
+  <p class="muted small">Thresholds and calibration are read from each bundle's own frozen files. They were fixed on development data before any test scoring and are never changed by this application.</p>
+</section>
+
+<section class="block" id="data">
+  <h2>Training data, and its limits</h2>
+  <ul class="prose">
+    <li><strong>One corpus:</strong> the ToxiScan corpus (Mendeley Data, DOI 10.17632/23dp3t88vk.1, CC BY 4.0). {{ facts.RAW_ROWS|floatformat:"0g" }} Banglish comments, each with a Bangla-script version; {{ facts.RETAINED|floatformat:"0g" }} pairs kept after cleaning. Train, validation and held-out test: {% for name, n in facts.SPLIT.items %}{{ n|floatformat:"0g" }}{% if not forloop.last %} / {% endif %}{% endfor %} pairs.</li>
+    <li><strong>The Bangla column is a transliteration</strong> of the Banglish comments, not independently written Bangla. Model B's Bangla scores reflect a transliterator's output, not natural Bangla writing.</li>
+    <li><strong>Labels</strong> are majority votes for the corpus; per-annotator votes are not released and the annotator count is unverified. Category labels are noisy, and several categories are small.</li>
+    <li><strong>Provenance is undocumented:</strong> the platforms the comments came from and consent for their use are not recorded in the data record.</li>
+    <li>The original file order predicts toxicity (the files were stored in label-homogeneous batches), so scores on new source blocks can be much lower than on the test set.</li>
+  </ul>
+</section>
+
+<section class="block" id="metrics">
+  <h2>Verified evaluation metrics</h2>
+  {% if metrics %}
+  <p class="small">Held-out test set, {{ metrics.0.n }} pairs. Macro-F1 averages the F1 of each class; it is <strong>not accuracy</strong>, and it is a score for a whole test set, not the probability shown for a single comment.</p>
+  <div class="table-wrap"><table>
+    <caption class="sr">Held-out test metrics</caption>
+    <thead><tr><th scope="col">Model · input</th><th scope="col">Overall macro-F1</th><th scope="col">Category macro-F1</th><th scope="col">False-positive rate</th><th scope="col">False-negative rate</th><th scope="col">Calibration error (ECE)</th></tr></thead>
+    <tbody>{% for m in metrics %}<tr><th scope="row">{{ m.label }}</th><td>{{ m.binary|floatformat:4 }}</td><td>{{ m.multi|floatformat:4 }}</td><td>{{ m.fpr|floatformat:4|default:"–" }}</td><td>{{ m.fnr|floatformat:4|default:"–" }}</td><td>{{ m.ece|floatformat:4|default:"–" }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="muted small">Model A's test numbers come from its earlier single test run. The held-out set was scored once per model, and no model was changed after seeing it.</p>
+  {% else %}
+  <p class="note note--caution" role="status">The saved metrics file is not available here, so no metrics are shown.</p>
+  {% endif %}
+
+  {% if comparison_rows %}
+  <h3>Planned comparisons (difference in category macro-F1; C is the unified model)</h3>
+  <div class="table-wrap"><table>
+    <caption class="sr">Primary comparisons</caption>
+    <thead><tr><th scope="col">ID</th><th scope="col">Comparison</th><th scope="col">Estimate</th><th scope="col">95% interval</th><th scope="col">Holm p</th><th scope="col">Clear?</th></tr></thead>
+    <tbody>{% for r in comparison_rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="muted small">Intervals reflect test-sample variation only. "Not clear" does not mean equal.</p>
+  {% endif %}
+
+  {% if external_rows %}
+  <h3>Exploratory checks on other datasets (overall decision only)</h3>
+  <div class="table-wrap"><table>
+    <caption class="sr">External dataset results</caption>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">Model</th><th scope="col">Comments</th><th scope="col">Overall macro-F1</th><th scope="col">False-positive rate</th></tr></thead>
+    <tbody>{% for r in external_rows %}<tr>{% for c in r %}<td>{{ c|default:"–" }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="muted small">These datasets define toxicity differently and one shares its origin with the training corpus, so read them as warnings about over-flagging, not as a ranking.</p>
+  {% endif %}
+  <p><a href="{% url 'insights:story' %}">See the charts in the Data Story</a></p>
+</section>
+
+<section class="block" id="fresh">
+  <h2>Fresh-data evaluation</h2>
+  <p class="note note--caution" role="status"><strong>Not carried out, so there are no fresh-data results.</strong> A small study of newly collected comments was prepared, but its labels were AI-assisted (AI drafts, reported teammate review, AI-assisted corrections) rather than independent human ground truth, and the class counts were too small: Banglish 49 eligible comments (12 toxic, 37 non-toxic), native Bangla 50 (9, 41), mixed script 25 (9, 16). The project owner decided not to score any model on it. No fresh-data claim is made on this site.</p>
+</section>
+
+<section class="block" id="use">
+  <h2>Intended and inappropriate use</h2>
+  <div class="grid2">
+    <div class="card"><h3>Intended</h3><ul class="small prose">
+      <li>Academic study and classroom demonstration of toxicity detection in Banglish and Bangla.</li>
+      <li>Giving a human moderator an extra, clearly labelled estimate to consider.</li>
+      <li>Non-commercial use that respects the licence of Model B.</li>
+    </ul></div>
+    <div class="card"><h3>Not appropriate</h3><ul class="small prose">
+      <li><strong>Automatic removal, banning or sanctioning</strong> based on a model result.</li>
+      <li>Commercial deployment (not cleared; Model B is non-commercial only).</li>
+      <li>Judging a person or community from a single result, or treating a result as proof.</li>
+      <li>Text in other languages or scripts, or text longer than 2,000 characters (it is refused, never shortened).</li>
+      <li>Treating a high benchmark score as a guarantee for new kinds of text.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="block" id="limits">
+  <h2>Language and script limits</h2>
+  <ul class="prose">
+    <li><strong>Model A</strong> is built for romanised Banglish. It does <em>not</em> refuse other scripts: it scores them with only a warning, so a result on Bangla script or other writing is unreliable.</li>
+    <li><strong>Model B</strong> reads Bangla script only and refuses text with no Bangla letters (including Banglish). Text over 128 tokens is read in overlapping windows, which differs from how it was benchmarked. Latin letters inside Bangla text add a warning.</li>
+    <li><strong>Model C</strong> scores Banglish and Bangla and flags mixed-script and English-only text; its mixed-script behaviour rests on a small constructed check only. It scores below the Bangla specialist on Bangla.</li>
+    <li>Inputs that are empty, not text, longer than 2,000 characters, or have no usable letters are <strong>not analysed</strong>. "Not analysed" never means the text is safe.</li>
+  </ul>
+</section>
+
+<section class="block" id="bias">
+  <h2>Bias, misuse and reliability</h2>
+  <ul class="prose">
+    <li><strong>Over-flagging on new sources.</strong> On outside datasets many non-toxic comments are called toxic (see the table above). A model that works on its own corpus can still be badly wrong elsewhere.</li>
+    <li><strong>Sensitivity to identity and political words.</strong> Earlier constructed tests found that swapping political names flipped a notable share of Model A's decisions, and that benign comments mentioning identity or religion terms were called toxic by every model on constructed Bangla examples. This is a bias risk for the communities and topics concerned; no fairness guarantee is made.</li>
+    <li><strong>Spelling sensitivity.</strong> Synthetic spelling noise lowers category accuracy for every model; real writers' spelling has not been studied with linguists.</li>
+    <li><strong>Weak and rare categories.</strong> Troll-based and Loathe-based are the weakest for every model, and rare categories have few test examples.</li>
+    <li><strong>Probabilities are calibrated estimates on in-distribution data</strong>, not certainties. The overall result and the categories can disagree; the model then recommends human review.</li>
+    <li><strong>Misuse risk.</strong> Using a result to censor, report or punish people without human review could silence legitimate speech. The application therefore shows warnings and review flags and never acts on a result by itself.</li>
+    <li><strong>Privacy.</strong> Texts you analyse are stored in this application's database under your account so you can review them. They are visible only to you and, through the administration site, to administrators.</li>
+  </ul>
+</section>
+
+<section class="block" id="versions">
+  <h2>Model versions and provenance</h2>
+  <div class="table-wrap"><table>
+    <caption class="sr">Bundle versions</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Version</th><th scope="col">Export</th><th scope="col">Manifest SHA-256 (start)</th></tr></thead>
+    <tbody>{% for key, b in bundles.items %}<tr><th scope="row">Model {{ key }}</th><td>{% if b.available %}{{ b.model_version }}{% else %}not found{% endif %}</td><td>{{ b.export_version|default:"–" }}</td><td><code>{{ b.manifest_sha256|slice:":16"|default:"–" }}</code></td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="small">Every saved analysis records which model version produced it. All three models share one data split (fingerprint <code>{{ bundles.A.split_fingerprint|slice:":12" }}</code>…). The models are frozen: they were selected on development data, scored once on the held-out set, and are not retrained by this application.</p>
+  <p class="small"><strong>Licence and attribution.</strong> Model B is fine-tuned from BanglaBERT (<a href="https://huggingface.co/csebuetnlp/banglabert" rel="noopener">csebuetnlp/banglabert</a>; Bhattacharjee et al., Findings of NAACL 2022) and shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="noopener">CC BY-NC-SA 4.0</a>. No endorsement by the original authors is implied. Full notice: <code>toxiscan_inference/LICENSE_NOTICES.md</code>.</p>
+</section>
+{% endblock %}

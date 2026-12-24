@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Batch analysis · ToxiScan{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Batch analysis</h1>
+  <p class="lede">Upload a CSV file of comments, choose one model, and download the results. Every row is kept: rows that cannot be analysed are listed with the reason, never dropped.</p>
+</section>
+
+<section class="card">
+  <h2>Your file</h2>
+  <ul class="small">
+    <li>A <strong>.csv</strong> file in UTF-8 (in a spreadsheet: <em>Save as &rarr; CSV UTF-8</em>), up to <strong>{{ max_bytes|filesizeformat }}</strong> and <strong>{{ max_rows }} data rows</strong>.</li>
+    <li>A header row with a column named <code>text</code> (required) and, optionally, a column named <code>id</code> that is copied to the results.</li>
+    <li>Each text is analysed whole, up to {{ max_chars }} characters. Longer texts are reported as invalid, not shortened. Completely empty lines are ignored; any other row is kept, and listed as invalid if its text is empty.</li>
+    <li>One model is used for the whole file, so choose the one that matches the script of your texts. <a href="{% url 'analyzer:batch_template' %}">Download an example file</a>.</li>
+  </ul>
+</section>
+
+<form method="post" enctype="multipart/form-data" class="analyze" id="batch-form" novalidate>
+  {% csrf_token %}
+  <div class="field{% if form.file.errors %} has-error{% endif %}">
+    <label for="{{ form.file.id_for_label }}">CSV file</label>
+    <input type="file" name="file" id="{{ form.file.id_for_label }}" accept=".csv,text/csv"{% if form.file.errors %} aria-invalid="true"{% endif %}>
+    {% if upload_error %}<p class="error" role="alert">{{ upload_error }}</p>{% endif %}
+    {% for e in form.file.errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+  </div>
+  <fieldset class="field models{% if form.model.errors %} has-error{% endif %}">
+    <legend>Model</legend>
+    <div class="models__grid">
+      {% for m in model_options %}
+      <label class="model{% if not m.enabled %} is-off{% endif %}">
+        <input type="radio" name="model" value="{{ m.id }}"{% if m.checked %} checked{% endif %}{% if not m.enabled %} disabled{% endif %}>
+        <span class="model__body"><span class="model__name">{{ m.name }} <span class="muted">· {{ m.kind }}</span></span><span class="model__input">{{ m.input }}{% if not m.enabled %} (switched off){% endif %}</span></span>
+      </label>
+      {% endfor %}
+    </div>
+    {% for e in form.model.errors %}<p class="error" role="alert">{{ e }}</p>{% endfor %}
+  </fieldset>
+  <div class="actions">
+    <button type="submit" class="button" id="batch-submit">Analyse file</button>
+    <div id="batch-busy" class="busy" role="status" hidden><span class="spinner" aria-hidden="true"></span><span>Analysing… a large file with Model B can take a little while.</span></div>
+    <a href="{% url 'analyzer:batch_list' %}">Your earlier batches</a>
+  </div>
+</form>
+<script>
+  (function () {
+    var f = document.getElementById("batch-form"); if (!f) return;
+    f.addEventListener("submit", function () {
+      document.getElementById("batch-busy").hidden = false;
+      setTimeout(function () { var b = document.getElementById("batch-submit"); b.disabled = true; b.textContent = "Analysing…"; }, 0);
+    });
+    window.addEventListener("pageshow", function () { document.getElementById("batch-busy").hidden = true; var b = document.getElementById("batch-submit"); b.disabled = false; b.textContent = "Analyse file"; });
+  })();
+</script>
+{% endblock %}

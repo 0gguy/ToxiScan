@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+{% block title %}Sign in · ToxiScan{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Sign in</h1>
+  <p class="lede">Analysing text, keeping a history and running batches need an account. You sign in with Google; ToxiScan never sees your Google password.</p>
+</section>
+
+<section class="card narrow">
+  {% if google_configured %}
+  <form method="post" action="{% provider_login_url 'google' process='login' next=next %}">
+    {% csrf_token %}
+    <button type="submit" class="button">Continue with Google</button>
+  </form>
+  <p class="muted small">Your e-mail address and name are used to identify your account and to keep your history private to you.</p>
+  {% else %}
+  <p class="note note--caution"><strong>Google sign-in is not set up on this server yet.</strong> The administrator needs to add the Google OAuth credentials (see MANUAL_SETUP.md), then this button will appear.</p>
+  {% endif %}
+</section>
+
+<p class="muted small">Administrators sign in <a href="{% url 'accounts:admin_login' %}">here</a>.</p>
+{% endblock %}

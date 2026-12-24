@@ -1,7 +1,9 @@
-# Onboarding — Django teammate setup
+# Onboarding — setting up the repository
 
-These are the expected steps. They have **not yet been tested on your machine**, and the repository content is only available once the
-release has been published to GitHub (see `PROGRESS.md` for the current status). Steps marked *(unverified)* depend on things that could not be checked in advance.
+> **Update (2026-12-24):** the Django web application now exists in `toxiscan_web/`. For running, testing and configuring it, use
+> [`toxiscan_web/README_WEB.md`](toxiscan_web/README_WEB.md) and [`toxiscan_web/MANUAL_SETUP.md`](toxiscan_web/MANUAL_SETUP.md) (authoritative). This file keeps the original steps for cloning the repository and verifying the frozen models.
+
+These are the original expected steps. They have **not been tested on every machine** (verified only on Python 3.13.1, Windows 10, CPU). Steps marked *(unverified)* depend on things that could not be checked in advance.
 
 ## 1. Install the tools
 * **Git:** https://git-scm.com/downloads. Check with `git --version`.
@@ -18,17 +20,17 @@ collaborator. *(Your write access and the repository's Git LFS storage and bandw
 
 ## 3. Clone
 ```bash
-git clone https://github.com/ashrafulomi36-prog/Toxiscan.git
-cd Toxiscan
+git clone https://github.com/0gguy/ToxiScan.git
+cd ToxiScan
 ```
-With Git LFS installed, the clone downloads Model B's weights automatically (about 440 MB).
+With Git LFS installed, the clone tries to download Model B's weights (about 440 MB). **When last checked, that LFS object was not available on `0gguy/ToxiScan`** (not re-checked since), so the download may fail; Models A and C work without it. The earlier release repository `https://github.com/ashrafulomi36-prog/Toxiscan` holds the weights.
 
 **If you do not need Model B yet**, clone without the LFS download:
 ```bash
 # macOS/Linux/Git Bash
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/ashrafulomi36-prog/Toxiscan.git
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/0gguy/ToxiScan.git
 # Windows PowerShell
-$env:GIT_LFS_SKIP_SMUDGE=1; git clone https://github.com/ashrafulomi36-prog/Toxiscan.git
+$env:GIT_LFS_SKIP_SMUDGE=1; git clone https://github.com/0gguy/ToxiScan.git
 ```
 You can fetch it later with `git lfs pull`. **Do not delete any files** from `toxiscan_inference/`.
 
@@ -48,7 +50,7 @@ pip install -r toxiscan_inference/requirements-inference.txt
 ```
 If you will use only Models A and C, you can skip PyTorch: install the packages in the first block of that file (numpy … emoji) by hand,
 as its comments explain, rather than editing the file.
-Do not upgrade the pinned versions without owner approval. Django itself is added later, in roadmap Phase 2.
+Do not upgrade the pinned versions without owner approval. For the web application, install `toxiscan_web/requirements.txt` instead (it includes this file and adds Django, django-allauth, psycopg and WhiteNoise); see `toxiscan_web/README_WEB.md`.
 
 ## 6. Verify the models
 ```bash

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}History · ToxiScan{% endblock %}
+{% block main_class %} wrap--wide{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Your analysis history</h1>
+  <p class="lede">Every text you analyse while signed in is saved here, and only you can see it. Search by text, or filter by model, language, outcome, category and date.</p>
+</section>
+
+{% if total %}
+<form method="get" class="filters" aria-label="Filter history">
+  <div class="filters__grid">
+    <div class="field"><label for="{{ form.q.id_for_label }}">{{ form.q.label }}</label>{{ form.q }}</div>
+    <div class="field"><label for="{{ form.model.id_for_label }}">{{ form.model.label }}</label>{{ form.model }}</div>
+    <div class="field"><label for="{{ form.language.id_for_label }}">{{ form.language.label }}</label>{{ form.language }}</div>
+    <div class="field"><label for="{{ form.outcome.id_for_label }}">{{ form.outcome.label }}</label>{{ form.outcome }}</div>
+    <div class="field"><label for="{{ form.category.id_for_label }}">{{ form.category.label }}</label>{{ form.category }}</div>
+    <div class="field"><label for="{{ form.source.id_for_label }}">{{ form.source.label }}</label>{{ form.source }}</div>
+    <div class="field"><label for="{{ form.date_from.id_for_label }}">{{ form.date_from.label }}</label>{{ form.date_from }}</div>
+    <div class="field"><label for="{{ form.date_to.id_for_label }}">{{ form.date_to.label }}</label>{{ form.date_to }}</div>
+  </div>
+  {% for field in form %}{% for e in field.errors %}<p class="error" role="alert">{{ field.label }}: {{ e }}</p>{% endfor %}{% endfor %}
+  <div class="actions"><button type="submit" class="button">Apply filters</button><a class="button button--ghost" href="{% url 'analyzer:history' %}">Clear</a></div>
+</form>
+
+{% if page.object_list %}
+<div class="table-wrap">
+  <table class="history-table">
+    <caption class="sr">Your saved analyses</caption>
+    <thead><tr><th scope="col">When (UTC)</th><th scope="col">Text</th><th scope="col">Model</th><th scope="col">Language</th><th scope="col">Outcome</th><th scope="col">Probability</th><th scope="col">Categories detected</th><th scope="col"><span class="sr">Details</span></th></tr></thead>
+    <tbody>
+    {% for p in page %}
+      <tr>
+        <td>{{ p.created_at|date:"Y-m-d H:i" }}</td>
+        <td class="cell-text">{{ p.input_text|truncatechars:90 }}{% if p.batch_id %} <span class="tag">batch {{ p.batch_id }}</span>{% endif %}</td>
+        <td>{{ p.model_id }}</td>
+        <td>{{ p.get_language_display }}</td>
+        <td><span class="badge badge--{{ p.outcome }}">{{ p.get_outcome_display }}</span></td>
+        <td>{% if p.probability is not None %}{{ p.probability|floatformat:3 }}{% else %}–{% endif %}</td>
+        <td>{% for name in p.flagged_categories %}<span class="tag">{{ name }}</span> {% empty %}<span class="muted">{% if p.scored %}none{% else %}–{% endif %}</span>{% endfor %}</td>
+        <td><a href="{% url 'analyzer:history_detail' p.pk %}">Open<span class="sr"> analysis {{ p.pk }}</span></a></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include "analyzer/_pagination.html" %}
+{% else %}
+<div class="empty"><p><strong>No saved analyses match these filters.</strong></p><p class="muted">Try removing a filter, or <a href="{% url 'analyzer:history' %}">clear all filters</a>.</p></div>
+{% endif %}
+
+<section class="block">
+  <h2>Your analyses by model and outcome</h2>
+  <p class="muted small">Counted from your own saved analyses in the database. This describes how you used ToxiScan, not how well a model performs.</p>
+  <figure class="chart"><div class="chart__canvas chart__canvas--short"><canvas data-chart-url="{% url 'analyzer:history_summary' %}" data-chart-kind="stacked-bar" role="img" aria-label="Your analyses by model and outcome"></canvas></div></figure>
+</section>
+{% else %}
+<div class="empty">
+  <p><strong>You have no saved analyses yet.</strong></p>
+  <p class="muted">Analyse a text or upload a CSV file, and the results will be kept here.</p>
+  <p><a class="button" href="{% url 'analyzer:analyze' %}">Analyse a text</a> <a class="button button--ghost" href="{% url 'analyzer:batch_new' %}">Upload a CSV</a></p>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}{% if total %}<script src="{% static 'vendor/chartjs/chart.umd.min.js' %}"></script><script src="{% static 'js/chartloader.js' %}" defer></script>{% endif %}{% endblock %}

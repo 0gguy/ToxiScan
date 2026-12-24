@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Your account · ToxiScan{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>Your account</h1>
+  <p class="lede">Only you can see the analyses and batches saved under this account.</p>
+</section>
+
+<section class="card narrow">
+  <dl class="facts">
+    <dt>Signed in as</dt><dd>{{ user.email|default:user.get_username }}</dd>
+    <dt>Role</dt><dd>{{ profile.get_role_display }}</dd>
+    <dt>Saved analyses</dt><dd>{{ n_predictions }} · <a href="{% url 'analyzer:history' %}">open history</a></dd>
+    <dt>Batch uploads</dt><dd>{{ n_batches }} · <a href="{% url 'analyzer:batch_list' %}">open batches</a></dd>
+  </dl>
+  <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" class="button button--ghost">Sign out</button></form>
+</section>
+{% endblock %}

@@ -103,7 +103,8 @@ class WrapperTests(SimpleTestCase):
 
 
 class SettingsTests(SimpleTestCase):
-    def test_no_database_and_expected_limits(self):
-        self.assertEqual(settings.DATABASES["default"]["ENGINE"], "django.db.backends.dummy")   # no real database
+    def test_database_and_expected_limits(self):
+        # SQLite for local development, PostgreSQL (Supabase) when DATABASE_URL is set; never a dummy backend any more.
+        self.assertIn(settings.DATABASES["default"]["ENGINE"], {"django.db.backends.sqlite3", "django.db.backends.postgresql"})
         self.assertEqual(settings.TOXISCAN_MAX_CHARS, 2000)
         self.assertEqual(set(settings.TOXISCAN_MODELS) - {"A", "B", "C"}, set())
